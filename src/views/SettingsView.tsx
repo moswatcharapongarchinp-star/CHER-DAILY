@@ -77,6 +77,7 @@ export function SettingsView() {
     signOutGoogle,
     joinFamilyByCode,
     leaveFamilyToOwn,
+    removeFamilyMember,
     accountOwnerRecorder,
     setRoleSetupModalOpen,
   } = useBaby();
@@ -131,6 +132,12 @@ export function SettingsView() {
   const [intervalInput, setIntervalInput] = useState(String(activeChild.feedingIntervalHours || 3));
   const [targetOzInput, setTargetOzInput] = useState(String(activeChild.targetPerMealOz || 4));
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [removingMember, setRemovingMember] = useState<{
+    uid: string;
+    label: string;
+    email?: string;
+  } | null>(null);
+  const [removingInProgress, setRemovingInProgress] = useState(false);
 
   const [joinCodeInput, setJoinCodeInput] = useState('');
   const [joinRoleInput, setJoinRoleInput] = useState('คุณพ่อ / ผู้ช่วยดูแล');
@@ -747,6 +754,18 @@ export function SettingsView() {
                               (c) => (c.email || '').trim().toLowerCase() === memberEmail
                             )
                           : undefined;
+                        const isFamilyOwner = Boolean(
+                          familyId === user.uid ||
+                            familyMembers.some(
+                              (fm) => fm.uid === user.uid && fm.accessLevel === 'Owner'
+                            )
+                        );
+                        const canRemoveMember =
+                          (isFamilyOwner && m.uid !== user.uid && m.accessLevel !== 'Owner') ||
+                          (!isFamilyOwner && m.uid === user.uid && familyId !== user.uid);
+                        const memberLabel = assignedCg
+                          ? `${assignedCg.name} (${m.displayName})`
+                          : m.displayName;
                         return (
                           <div
                             key={m.uid}
@@ -779,19 +798,40 @@ export function SettingsView() {
                                 </span>
                               </div>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (assignedCg) {
-                                  openEditCaregiverModal(assignedCg);
-                                } else {
-                                  openAddCaregiverModal(memberEmail, '');
-                                }
-                              }}
-                              className="px-2.5 py-1 rounded-full bg-pure-card border border-outline-variant/35 text-[10px] font-bold text-primary hover:bg-primary-fixed/30 shrink-0 cursor-pointer"
-                            >
-                              {assignedCg ? 'แก้ไขบทบาท' : 'กำหนดบทบาท'}
-                            </button>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (assignedCg) {
+                                    openEditCaregiverModal(assignedCg);
+                                  } else {
+                                    openAddCaregiverModal(memberEmail, '');
+                                  }
+                                }}
+                                className="px-2.5 py-1 rounded-full bg-pure-card border border-outline-variant/35 text-[10px] font-bold text-primary hover:bg-primary-fixed/30 shrink-0 cursor-pointer"
+                              >
+                                {assignedCg ? 'แก้ไขบทบาท' : 'กำหนดบทบาท'}
+                              </button>
+                              {canRemoveMember && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setRemovingMember({
+                                      uid: m.uid,
+                                      label: memberLabel,
+                                      email: memberEmail || undefined,
+                                    })
+                                  }
+                                  title="ลบผู้ร่วมดูแลที่เชื่อมต่อ"
+                                  aria-label="ลบผู้ร่วมดูแลที่เชื่อมต่อ"
+                                  className="w-7 h-7 rounded-full bg-pure-card border border-outline-variant/35 flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error/40 cursor-pointer"
+                                >
+                                  <span className="material-symbols-outlined text-[16px]">
+                                    delete
+                                  </span>
+                                </button>
+                              )}
+                            </div>
                           </div>
                         );
                       })}
@@ -1517,6 +1557,49 @@ export function SettingsView() {
                 className="px-5 py-2 rounded-full bg-error text-on-error text-[13px] font-bold cursor-pointer"
               >
                 ยืนยันล้างข้อมูล
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CONFIRM REMOVE CONNECTED MEMBER MODAL */}
+      {removingMember && (
+        <div
+          className="fixed inset-0 z-50 bg-inverse-surface/45 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-pure-card rounded-3xl max-w-sm w-full p-6 shadow-2xl flex flex-col gap-4">
+            <h3 className="text-[17px] font-bold text-error">นำผู้ร่วมดูแลที่เชื่อมต่อออก?</h3>
+            <p className="text-[13px] text-on-surface-variant leading-relaxed">
+              ต้องการนำ <strong className="text-on-surface">{removingMember.label}</strong>
+              {removingMember.email ? ` (${removingMember.email})` : ''} ออกจากพื้นที่ครอบครัวนี้ใช่หรือไม่? บัญชีนี้จะไม่สามารถเข้าดูหรือบันทึกข้อมูลร่วมกันได้อีกจนกว่าจะได้รับรหัสเชิญใหม่
+            </p>
+            <div className="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                disabled={removingInProgress}
+                onClick={() => setRemovingMember(null)}
+                className="px-4 py-2 rounded-full text-[13px] font-semibold text-on-surface-variant cursor-pointer disabled:opacity-50"
+              >
+                ยกเลิก
+              </button>
+              <button
+                type="button"
+                disabled={removingInProgress}
+                onClick={async () => {
+                  setRemovingInProgress(true);
+                  try {
+                    await removeFamilyMember(removingMember.uid);
+                    setRemovingMember(null);
+                  } finally {
+                    setRemovingInProgress(false);
+                  }
+                }}
+                className="px-5 py-2 rounded-full bg-error text-on-error text-[13px] font-bold cursor-pointer disabled:opacity-50"
+              >
+                {removingInProgress ? 'กำลังนำออก...' : 'ยืนยันนำออก'}
               </button>
             </div>
           </div>

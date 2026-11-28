@@ -163,6 +163,7 @@ interface BabyContextValue {
   updateCaregiver: (id: string, patch: Partial<Caregiver>) => void;
   removeCaregiver: (id: string) => void;
   updateFamilyMemberRole: (memberUid: string, roleLabel: string, email?: string) => Promise<void>;
+  removeFamilyMember: (memberUid: string) => Promise<void>;
   accountOwnerRecorder: string;
   recorderOptions: RecorderOption[];
 
@@ -1443,6 +1444,56 @@ export function BabyProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const removeFamilyMember = async (memberUid: string) => {
+    if (!user || !familyId) return;
+    if (memberUid === user.uid) {
+      if (familyId === user.uid) {
+        showToast('ไม่สามารถลบเจ้าของพื้นที่ครอบครัวออกได้', 'secondary');
+        return;
+      }
+      await leaveFamilyToOwn();
+      return;
+    }
+
+    const isOwner =
+      familyId === user.uid ||
+      familyMembers.some((m) => m.uid === user.uid && m.accessLevel === 'Owner');
+    if (!isOwner) {
+      showToast('เฉพาะเจ้าของพื้นที่ครอบครัวเท่านั้นที่ลบผู้ร่วมดูแลอื่นได้', 'secondary');
+      return;
+    }
+
+    const target = familyMembers.find((m) => m.uid === memberUid);
+    if (target?.accessLevel === 'Owner') {
+      showToast('ไม่สามารถลบเจ้าของพื้นที่ครอบครัวออกได้', 'secondary');
+      return;
+    }
+
+    const path = `families/${familyId}/members/${memberUid}`;
+    try {
+      await deleteDoc(doc(db, 'families', familyId, 'members', memberUid));
+      const targetEmail = (target?.email || '').trim().toLowerCase();
+      if (targetEmail) {
+        const hasLinkedCaregiver = caregivers.some(
+          (c) => (c.email || '').trim().toLowerCase() === targetEmail
+        );
+        if (hasLinkedCaregiver) {
+          const nextCaregivers = caregivers.map((c) =>
+            (c.email || '').trim().toLowerCase() === targetEmail ? { ...c, email: undefined } : c
+          );
+          setCaregivers(nextCaregivers);
+          await persistSettings({ caregivers: nextCaregivers });
+        }
+      }
+      showToast(
+        `นำ ${target?.displayName || 'ผู้ร่วมดูแล'} ออกจากพื้นที่ครอบครัวแล้ว`,
+        'secondary'
+      );
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, path);
+    }
+  };
+
   const dismissRoleSetupModal = () => {
     if (user) {
       setRolePromptDismissedUid(user.uid);
@@ -1872,6 +1923,7 @@ export function BabyProvider({ children }: { children: React.ReactNode }) {
     updateCaregiver,
     removeCaregiver,
     updateFamilyMemberRole,
+    removeFamilyMember,
     accountOwnerRecorder,
     recorderOptions,
     vaccineBook,
