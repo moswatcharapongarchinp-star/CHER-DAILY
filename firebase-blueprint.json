@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "UserDoc": {
+      "title": "UserDoc",
+      "description": "Private user workspace pointer",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "activeFamilyId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "activeFamilyId", "displayName", "updatedAt"]
+    },
+    "InviteDoc": {
+      "title": "InviteDoc",
+      "description": "Invite code mapping to a family workspace",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "familyName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "familyId", "ownerUid", "familyName", "createdAt"]
+    },
+    "FamilyDoc": {
+      "title": "FamilyDoc",
+      "description": "Shared family baby-care workspace",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "inviteCode": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "inviteCode", "createdAt"]
+    },
+    "FamilyMember": {
+      "title": "FamilyMember",
+      "description": "Authorized caregiver member of a family",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "roleLabel": { "type": "string", "maxLength": 60 },
+        "accessLevel": { "type": "string", "enum": ["Owner", "Full Access", "Helper"] },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "inviteCode": { "type": "string", "maxLength": 32 },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "roleLabel", "accessLevel", "joinedAt"]
+    },
+    "ChildProfileDoc": {
+      "title": "ChildProfileDoc",
+      "description": "Baby profile and feeding targets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "nickname": { "type": "string", "maxLength": 60 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "englishName": { "type": "string", "maxLength": 80 },
+        "ageLabel": { "type": "string", "maxLength": 60 },
+        "ageMonths": { "type": "number" },
+        "birthDate": { "type": "string", "maxLength": 40 },
+        "bloodType": { "type": "string", "maxLength": 20 },
+        "allergy": { "type": "string", "maxLength": 200 },
+        "hn": { "type": "string", "maxLength": 40 },
+        "pediatrician": { "type": "string", "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 100000 },
+        "weightKg": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "headCircCm": { "type": "number" },
+        "dailyMilkTargetMl": { "type": "number" },
+        "dailySleepTargetHours": { "type": "number" },
+        "feedingIntervalHours": { "type": "number" },
+        "targetPerMealOz": { "type": "number" },
+        "mood": { "type": "string", "enum": ["happy", "calm", "sleepy", "fussy"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nickname", "feedingIntervalHours", "targetPerMealOz", "mood", "updatedAt"]
+    },
+    "ActivityLogDoc": {
+      "title": "ActivityLogDoc",
+      "description": "Baby care activity log recorded by any family caregiver",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "childId": { "type": "string", "maxLength": 128 },
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "type": { "type": "string", "enum": ["feeding", "diaper", "sleep", "med", "wake"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "caregiver": { "type": "string", "maxLength": 100 },
+        "caregiverRole": { "type": "string", "enum": ["mom", "dad", "grandma"] },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "feedingKind": { "type": "string", "enum": ["milk", "solid", "both"] },
+        "milkOz": { "type": "number" },
+        "milkMl": { "type": "number" },
+        "foodDescription": { "type": "string", "maxLength": 300 },
+        "foodAmount": { "type": "string", "maxLength": 100 },
+        "durationMinutes": { "type": "number" },
+        "diaperType": { "type": "string", "enum": ["wet", "dirty", "both"] },
+        "diaperVolume": { "type": "string", "enum": ["light", "moderate", "heavy"] },
+        "sleepMode": { "type": "string", "enum": ["timer", "manual"] },
+        "temperatureC": { "type": "number" },
+        "periodTag": { "type": "string", "enum": ["morning", "afternoon"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "childId", "dateIso", "time", "type", "title", "description", "caregiver", "createdByUid", "updatedAt"]
+    },
+    "AppointmentDoc": {
+      "title": "AppointmentDoc",
+      "description": "Pediatrician and vaccine appointment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "childId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["vaccine", "checkup", "class", "family"] },
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "thaiDateLabel": { "type": "string", "maxLength": 80 },
+        "shortDateLabel": { "type": "string", "maxLength": 60 },
+        "timeRange": { "type": "string", "maxLength": 60 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "clinicName": { "type": "string", "maxLength": 200 },
+        "clinicLocation": { "type": "string", "maxLength": 200 },
+        "doctorName": { "type": "string", "maxLength": 120 },
+        "doctorRole": { "type": "string", "maxLength": 120 },
+        "doctorPhone": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["confirmed", "upcoming", "completed"] },
+        "reminderSet": { "type": "boolean" },
+        "vaccines": { "type": "array", "maxItems": 50 },
+        "checklist": { "type": "array", "maxItems": 50 },
+        "questions": { "type": "array", "maxItems": 50 },
+        "assessment": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "childId", "title", "dateIso", "updatedAt"]
+    },
+    "RoutineChecklistDoc": {
+      "title": "RoutineChecklistDoc",
+      "description": "Daily routine checklist item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "childId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["completed", "in_progress", "pending"] },
+        "targetMinutes": { "type": "number" },
+        "elapsedMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "childId", "title", "status", "updatedAt"]
+    },
+    "VaccineBookDoc": {
+      "title": "VaccineBookDoc",
+      "description": "Digital vaccine record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ageStage": { "type": "string", "maxLength": 60 },
+        "vaccineName": { "type": "string", "maxLength": 200 },
+        "protection": { "type": "string", "maxLength": 300 },
+        "completed": { "type": "boolean" },
+        "dateGiven": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ageStage", "vaccineName", "completed", "updatedAt"]
+    },
+    "MilestoneDoc": {
+      "title": "MilestoneDoc",
+      "description": "Developmental milestone record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "domain": { "type": "string", "maxLength": 40 },
+        "domainLabel": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 200 },
+        "ageTarget": { "type": "string", "maxLength": 60 },
+        "achieved": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "achieved", "updatedAt"]
+    },
+    "FamilySettingsDoc": {
+      "title": "FamilySettingsDoc",
+      "description": "Family-wide preferences and reminder toggles",
+      "type": "object",
+      "properties": {
+        "activeChildId": { "type": "string", "maxLength": 128 },
+        "defaultChildSettings": { "type": "object" },
+        "preferences": { "type": "object" },
+        "reminders": { "type": "array", "maxItems": 20 },
+        "caregivers": { "type": "array", "maxItems": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserDoc" },
+      "description": "Owner-only user workspace mapping"
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/InviteDoc" },
+      "description": "Invite code lookup for joining a family"
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/FamilyDoc" },
+      "description": "Shared family workspace root"
+    },
+    "/families/{familyId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/FamilyMember" },
+      "description": "Family caregivers with access"
+    },
+    "/families/{familyId}/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfileDoc" },
+      "description": "Baby profiles in this family"
+    },
+    "/families/{familyId}/logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLogDoc" },
+      "description": "Shared activity logs"
+    },
+    "/families/{familyId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/AppointmentDoc" },
+      "description": "Shared appointments"
+    },
+    "/families/{familyId}/checklist/{itemId}": {
+      "schema": { "$ref": "#/entities/RoutineChecklistDoc" },
+      "description": "Shared routine checklist"
+    },
+    "/families/{familyId}/vaccines/{vaccineId}": {
+      "schema": { "$ref": "#/entities/VaccineBookDoc" },
+      "description": "Shared vaccine book records"
+    },
+    "/families/{familyId}/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/MilestoneDoc" },
+      "description": "Shared milestone records"
+    },
+    "/families/{familyId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/FamilySettingsDoc" },
+      "description": "Shared family preferences and reminders"
+    }
+  }
+}

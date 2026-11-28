@@ -1,0 +1,286 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isFamilyMember(familyId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid));
+    }
+
+    function isFamilyOwner(familyId) {
+      return isSignedIn() && get(/databases/$(database)/documents/families/$(familyId)).data.ownerUid == request.auth.uid;
+    }
+
+    function isValidUserDoc(data, userId) {
+      return data.keys().hasAll(['uid', 'activeFamilyId', 'displayName', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'activeFamilyId', 'displayName', 'photoURL', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.activeFamilyId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInviteDoc(data, inviteCode) {
+      return data.keys().hasAll(['inviteCode', 'familyId', 'ownerUid', 'familyName', 'createdAt'])
+        && data.keys().hasOnly(['inviteCode', 'familyId', 'ownerUid', 'familyName', 'createdAt'])
+        && data.inviteCode == inviteCode
+        && isValidId(data.familyId)
+        && data.ownerUid == request.auth.uid
+        && data.familyName is string && data.familyName.size() >= 1 && data.familyName.size() <= 100
+        && data.createdAt == request.time;
+    }
+
+    function isValidFamilyDoc(data) {
+      return data.keys().hasAll(['ownerUid', 'name', 'inviteCode', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'name', 'inviteCode', 'createdAt'])
+        && data.ownerUid == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && isValidId(data.inviteCode);
+    }
+
+    function isValidMemberDoc(data, memberUid) {
+      return data.keys().hasAll(['uid', 'displayName', 'roleLabel', 'accessLevel', 'joinedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'roleLabel', 'accessLevel', 'photoURL', 'inviteCode', 'joinedAt'])
+        && data.uid == memberUid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && (!('email' in data) || (data.email is string && data.email.size() <= 150))
+        && data.roleLabel is string && data.roleLabel.size() >= 1 && data.roleLabel.size() <= 60
+        && data.accessLevel in ['Owner', 'Full Access', 'Helper']
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('inviteCode' in data) || isValidId(data.inviteCode));
+    }
+
+    function isValidChildDoc(data, childId) {
+      return data.keys().hasAll(['id', 'nickname', 'feedingIntervalHours', 'targetPerMealOz', 'mood', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'nickname', 'fullName', 'englishName', 'ageLabel', 'ageMonths',
+          'birthDate', 'bloodType', 'allergy', 'hn', 'pediatrician', 'avatarUrl',
+          'weightKg', 'heightCm', 'headCircCm', 'dailyMilkTargetMl',
+          'dailySleepTargetHours', 'feedingIntervalHours', 'targetPerMealOz', 'mood', 'updatedAt'
+        ])
+        && data.id == childId
+        && data.nickname is string && data.nickname.size() >= 1 && data.nickname.size() <= 60
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 100000))
+        && data.feedingIntervalHours is number && data.feedingIntervalHours > 0 && data.feedingIntervalHours <= 24
+        && data.targetPerMealOz is number && data.targetPerMealOz > 0 && data.targetPerMealOz <= 32
+        && data.mood in ['happy', 'calm', 'sleepy', 'fussy']
+        && data.updatedAt == request.time;
+    }
+
+    function isValidLogDoc(data, logId) {
+      return data.keys().hasAll(['id', 'childId', 'dateIso', 'time', 'type', 'title', 'description', 'caregiver', 'createdByUid', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'childId', 'dateIso', 'time', 'endTime', 'type', 'title', 'description',
+          'caregiver', 'caregiverRole', 'createdByUid', 'feedingKind', 'milkOz', 'milkMl',
+          'foodDescription', 'foodAmount', 'durationMinutes', 'diaperType', 'diaperVolume',
+          'sleepMode', 'temperatureC', 'periodTag', 'updatedAt'
+        ])
+        && data.id == logId
+        && isValidId(data.childId)
+        && data.dateIso is string && data.dateIso.size() <= 20
+        && data.time is string && data.time.size() <= 10
+        && data.type in ['feeding', 'diaper', 'sleep', 'med', 'wake']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.description is string && data.description.size() <= 600
+        && data.caregiver is string && data.caregiver.size() >= 1 && data.caregiver.size() <= 100
+        && data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128
+        && (!('feedingKind' in data) || data.feedingKind in ['milk', 'solid', 'both'])
+        && (!('diaperType' in data) || data.diaperType in ['wet', 'dirty', 'both'])
+        && (!('diaperVolume' in data) || data.diaperVolume in ['light', 'moderate', 'heavy'])
+        && (!('sleepMode' in data) || data.sleepMode in ['timer', 'manual'])
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAppointmentDoc(data, aptId) {
+      return data.keys().hasAll(['id', 'childId', 'title', 'dateIso', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'childId', 'code', 'title', 'subtitle', 'category', 'dateIso',
+          'thaiDateLabel', 'shortDateLabel', 'timeRange', 'startTime', 'clinicName',
+          'clinicLocation', 'doctorName', 'doctorRole', 'doctorPhone', 'status',
+          'reminderSet', 'vaccines', 'checklist', 'questions', 'assessment', 'updatedAt'
+        ])
+        && data.id == aptId
+        && isValidId(data.childId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.dateIso is string && data.dateIso.size() <= 20
+        && (!('category' in data) || data.category in ['vaccine', 'checkup', 'class', 'family'])
+        && (!('status' in data) || data.status in ['confirmed', 'upcoming', 'completed'])
+        && (!('vaccines' in data) || (data.vaccines is list && data.vaccines.size() <= 50))
+        && (!('checklist' in data) || (data.checklist is list && data.checklist.size() <= 50))
+        && (!('questions' in data) || (data.questions is list && data.questions.size() <= 50))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidChecklistDoc(data, itemId) {
+      return data.keys().hasAll(['id', 'childId', 'title', 'status', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'childId', 'title', 'subtitle', 'status', 'targetMinutes', 'elapsedMinutes', 'updatedAt'
+        ])
+        && data.id == itemId
+        && isValidId(data.childId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.status in ['completed', 'in_progress', 'pending']
+        && data.updatedAt == request.time;
+    }
+
+    function isValidVaccineDoc(data, vacId) {
+      return data.keys().hasAll(['id', 'ageStage', 'vaccineName', 'completed', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ageStage', 'vaccineName', 'protection', 'completed', 'dateGiven', 'updatedAt'])
+        && data.id == vacId
+        && data.ageStage is string && data.ageStage.size() <= 60
+        && data.vaccineName is string && data.vaccineName.size() >= 1 && data.vaccineName.size() <= 200
+        && data.completed is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMilestoneDoc(data, msId) {
+      return data.keys().hasAll(['id', 'title', 'achieved', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'domain', 'domainLabel', 'title', 'ageTarget', 'achieved', 'updatedAt'])
+        && data.id == msId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.achieved is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSettingsDoc(data, settingId) {
+      return isValidId(settingId)
+        && data.keys().hasAll(['updatedAt'])
+        && data.keys().hasOnly([
+          'activeChildId', 'defaultChildSettings', 'preferences', 'reminders', 'caregivers', 'updatedAt'
+        ])
+        && (!('reminders' in data) || (data.reminders is list && data.reminders.size() <= 20))
+        && (!('caregivers' in data) || (data.caregivers is list && data.caregivers.size() <= 30))
+        && data.updatedAt == request.time;
+    }
+
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidUserDoc(incoming(), userId);
+      allow update: if isSignedIn() && isValidId(userId) && request.auth.uid == userId
+        && isValidUserDoc(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['uid', 'activeFamilyId', 'displayName', 'photoURL', 'updatedAt']);
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    match /invites/{inviteCode} {
+      allow get: if isSignedIn() && isValidId(inviteCode);
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(inviteCode) && isValidInviteDoc(incoming(), inviteCode);
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(inviteCode) && existing().ownerUid == request.auth.uid;
+    }
+
+    match /families/{familyId} {
+      allow get: if isSignedIn() && (familyId == request.auth.uid || isFamilyMember(familyId));
+      allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(familyId) && isValidFamilyDoc(incoming()) && incoming().createdAt == request.time;
+      allow update: if isFamilyOwner(familyId) && isValidFamilyDoc(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'inviteCode']);
+      allow delete: if false;
+
+      match /members/{memberUid} {
+        allow get: if isSignedIn() && (memberUid == request.auth.uid || isFamilyMember(familyId));
+        allow list: if isFamilyMember(familyId);
+        allow create: if isSignedIn() && isValidId(familyId) && isValidId(memberUid)
+          && isValidMemberDoc(incoming(), memberUid)
+          && incoming().joinedAt == request.time
+          && memberUid == request.auth.uid
+          && (
+            (incoming().accessLevel == 'Owner'
+              && (familyId == request.auth.uid
+                || get(/databases/$(database)/documents/families/$(familyId)).data.ownerUid == request.auth.uid))
+            || (incoming().accessLevel in ['Full Access', 'Helper']
+              && 'inviteCode' in incoming()
+              && get(/databases/$(database)/documents/invites/$(incoming().inviteCode)).data.familyId == familyId)
+          );
+        allow update: if isValidId(memberUid)
+          && isValidMemberDoc(incoming(), memberUid)
+          && incoming().uid == existing().uid
+          && incoming().joinedAt == existing().joinedAt
+          && (
+            (isFamilyOwner(familyId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['roleLabel', 'accessLevel', 'displayName', 'email']))
+            || (isFamilyMember(familyId)
+              && memberUid == request.auth.uid
+              && incoming().accessLevel == existing().accessLevel
+              && incoming().diff(existing()).affectedKeys().hasOnly(['roleLabel', 'displayName', 'email']))
+          );
+        allow delete: if isFamilyMember(familyId) && (memberUid == request.auth.uid || isFamilyOwner(familyId));
+      }
+
+      match /children/{childId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId) && isValidId(childId) && isValidChildDoc(incoming(), childId);
+        allow delete: if isFamilyMember(familyId) && isValidId(childId);
+      }
+
+      match /logs/{logId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create: if isFamilyMember(familyId) && isValidId(logId)
+          && isValidLogDoc(incoming(), logId)
+          && incoming().createdByUid == request.auth.uid;
+        allow update: if isFamilyMember(familyId) && isValidId(logId)
+          && isValidLogDoc(incoming(), logId)
+          && incoming().createdByUid == existing().createdByUid;
+        allow delete: if isFamilyMember(familyId) && isValidId(logId);
+      }
+
+      match /appointments/{appointmentId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId) && isValidId(appointmentId) && isValidAppointmentDoc(incoming(), appointmentId);
+        allow delete: if isFamilyMember(familyId) && isValidId(appointmentId);
+      }
+
+      match /checklist/{itemId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId) && isValidId(itemId) && isValidChecklistDoc(incoming(), itemId);
+        allow delete: if isFamilyMember(familyId) && isValidId(itemId);
+      }
+
+      match /vaccines/{vaccineId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId) && isValidId(vaccineId) && isValidVaccineDoc(incoming(), vaccineId);
+        allow delete: if isFamilyMember(familyId) && isValidId(vaccineId);
+      }
+
+      match /milestones/{milestoneId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId) && isValidId(milestoneId) && isValidMilestoneDoc(incoming(), milestoneId);
+        allow delete: if isFamilyMember(familyId) && isValidId(milestoneId);
+      }
+
+      match /settings/{settingId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create, update: if isFamilyMember(familyId) && isValidSettingsDoc(incoming(), settingId);
+        allow delete: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {
+  "tertiary-fixed-dim": "#a7c8ff",
+  "surface-cream": "#FAFAFA",
+  "primary-fixed-dim": "#6fd8c8",
+  "on-background": "#171d1b",
+  "surface-container-highest": "#dfe4e1",
+  "on-secondary-fixed": "#3a0b00",
+  "on-tertiary-fixed-variant": "#1f477a",
+  "on-primary-container": "#f4fffb",
+  "on-secondary-container": "#722104",
+  "secondary-container": "#fd8863",
+  "background": "#f6faf8",
+  "on-secondary": "#ffffff",
+  "on-tertiary": "#ffffff",
+  "text-primary": "#1E2429",
+  "secondary-fixed-dim": "#ffb59e",
+  "sunny-yellow": "#FFD166",
+  "surface-tint": "#006a60",
+  "surface-container-high": "#e4e9e7",
+  "text-muted": "#6C7A82",
+  "on-secondary-fixed-variant": "#7f2a0d",
+  "surface-container-lowest": "#ffffff",
+  "tertiary": "#375d91",
+  "surface-dim": "#d6dbd9",
+  "surface-container": "#eaefec",
+  "outline-variant": "#bcc9c6",
+  "on-error": "#ffffff",
+  "on-primary-fixed": "#00201c",
+  "on-primary": "#ffffff",
+  "outline": "#6d7a77",
+  "inverse-surface": "#2c3130",
+  "error-container": "#ffdad6",
+  "on-tertiary-fixed": "#001b3b",
+  "primary": "#00685d",
+  "on-error-container": "#93000a",
+  "soft-mint": "#06D6A0",
+  "inverse-on-surface": "#edf2ef",
+  "primary-container": "#008376",
+  "secondary-fixed": "#ffdbd0",
+  "on-primary-fixed-variant": "#005048",
+  "tertiary-container": "#5176ac",
+  "surface": "#f6faf8",
+  "pure-card": "#FFFFFF",
+  "primary-fixed": "#8cf5e4",
+  "surface-container-low": "#f0f5f2",
+  "error": "#ba1a1a",
+  "surface-variant": "#dfe4e1",
+  "on-tertiary-container": "#fefcff",
+  "cream-canvas": "#FFFDF9",
+  "tertiary-fixed": "#d5e3ff",
+  "on-surface-variant": "#3d4947",
+  "on-surface": "#171d1b",
+  "surface-bright": "#f6faf8",
+  "secondary": "#9f4122",
+  "inverse-primary": "#6fd8c8"
+}, borderRadius: {DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px"}, spacing: {"gutter-md": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", margin: "1.25rem", "space-lg": "1.5rem", "margin-lg": "3rem", "space-xl": "2.25rem", "space-xs": "0.25rem", "margin-md": "2rem", gutter: "1rem", "gutter-lg": "2rem"}, fontFamily: {"label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], headline: ["Plus Jakarta Sans"], display: ["Plus Jakarta Sans"], body: ["Plus Jakarta Sans"], label: ["Plus Jakarta Sans"]}, fontSize: {"label-md": ["12px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600"}], "headline-lg": ["24px", {lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700"}], "label-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600"}], "body-sm": ["12px", {lineHeight: "18px", fontWeight: "400"}], "headline-sm": ["16px", {lineHeight: "24px", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "display-lg": ["36px", {lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-md": ["20px", {lineHeight: "28px", fontWeight: "600"}], "display-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "700"}], "body-md": ["14px", {lineHeight: "22px", fontWeight: "400"}], "label-lg": ["14px", {lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-surface-container-highest/60 shadow-[4px_0_24px_rgba(0,104,93,0.03)] z-50 flex flex-col justify-between py-space-lg px-space-md"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-sm"><div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary-fixed to-emerald-200 flex items-center justify-center p-1.5 shadow-sm"><img alt="LittleSteps Logo" class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJAkTRJzSLcVI6gGU5HjncMLR3wGGb7LhZdGxTqkLvHDZZWZ0ezi7ZJhbx3B1dxsnYvJ2lBdosMPEnqXjPqRO0g0rEQc8UMmxaD9Y9Ds7RjdVsESVAPxAHYuqiQmJCMj8KOM0PhuN2wWf975tiUZat1LO0r8MOVTfLE8zV7xuxMupkIGnQeuCWeW5_aErrpG3xYTSicQ_xAE4q1eAzd9tCX7PR0QUi-CRnmDAz0ahW"></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold leading-tight tracking-tight">LittleSteps</span><span class="font-label-sm text-label-sm text-on-surface-variant">บันทึกกิจวัตรลูกน้อย</span></div></div><div class="bg-surface-container-low/70 border border-outline-variant/30 rounded-2xl p-space-sm flex items-center justify-between transition-all hover:bg-surface-container"><div class="flex items-center gap-space-sm min-w-0"><img alt="Profile" class="w-9 h-9 rounded-full object-cover shrink-0 ring-2 ring-emerald-300/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_C-5_6H1N60txQLPD0f3YYCeMHPfbx8H7AU5tseShKVS-U0A9bpV2_glW5QmSt2XJkZsO0UJci73Ulm8oL7v3BoDiap_33vngmydtA95uerN3Guhse3yFcwiPR7JhqltZNvYyFLXAHTmVvOPdjw7VK6ZVqt1KpwEfDRrRc6BNnJ5VRih4ohhNlviH9qOQ6BiicyvFZddvnUbu4HBPfeP3_dROrGT84rIpeuvja6On"><div class="flex flex-col min-w-0"><span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">น้องพร้อม (Prom)</span><span class="font-label-sm text-label-sm text-primary font-medium truncate">6 เดือน 12 วัน</span></div></div><button class="text-on-surface-variant hover:text-on-surface p-space-xs rounded-full hover:bg-surface-container-highest/40" type="button"><span class="material-symbols-outlined text-lg">unfold_more</span></button></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary text-on-primary font-semibold rounded-2xl shadow-[0_4px_16px_rgba(0,104,93,0.18)]"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 transition-all bg-primary text-on-primary font-semibold rounded-2xl shadow-[0_4px_16px_rgba(0,104,93,0.18)]" data-path="dashboard" href="#"><span class="material-symbols-outlined text-xl">grid_view</span><span>แดชบอร์ดสรุปรายวัน</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-2xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-all" data-path="activity-logs" href="#"><span class="material-symbols-outlined text-xl text-primary/70">baby_changing_station</span><span>ประวัติและการบันทึก</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-2xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-all" data-path="insights" href="#"><span class="material-symbols-outlined text-xl text-tertiary/70">insights</span><span>สถิติและพัฒนาการ</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-2xl text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-xl text-outline">tune</span><span>โปรไฟล์และการตั้งค่า</span></a></nav></div><div class="flex flex-col gap-space-sm px-space-xs"><div class="bg-gradient-to-br from-[#FFF3EE] to-[#FFE8DF] border border-secondary-fixed rounded-2xl p-space-md flex flex-col gap-space-xs shadow-sm"><div class="flex items-center gap-space-xs text-secondary"><span class="material-symbols-outlined text-base">notifications_active</span><span class="font-label-sm text-label-sm uppercase font-bold tracking-wider">เตือนรอบถัดไป</span></div><p class="font-body-sm text-body-sm text-on-surface font-semibold leading-snug">อีก 45 นาที ถึงรอบนมแม่ &amp; นมขวด</p><span class="font-label-sm text-label-sm text-secondary font-medium">กำหนดเวลา: 15:30 น.</span></div><div class="pt-space-xs flex items-center justify-between px-space-xs text-on-surface-variant font-label-sm text-label-sm"><span>LittleSteps v2.4</span><span class="text-primary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-soft-mint"></span>เชื่อมต่อแล้ว</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen bg-background"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-surface-container-highest/60 shadow-[0_2px_12px_rgba(0,0,0,0.02)] z-40"><div class="h-16 w-full px-gutter-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-[#EAF2FF] text-tertiary px-space-md py-1.5 rounded-full font-label-md text-label-md border border-tertiary-fixed"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-medium">กำลังนอนหลับ (45 นาทีก่อนหน้า)</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-[#FFF1EB] text-secondary border border-secondary-fixed px-space-md py-1.5 rounded-full font-label-md text-label-md shadow-xs"><span class="material-symbols-outlined text-base text-secondary">alarm</span><span class="font-semibold">อีก 45 นาที ถึงรอบนม</span></div><button class="flex items-center gap-space-xs bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-primary text-on-primary py-2 px-5 rounded-full font-label-lg text-label-lg font-bold transition-all active:scale-95 shadow-[0_4px_16px_rgba(0,104,93,0.28)] hover:shadow-[0_6px_22px_rgba(0,104,93,0.38)] ring-2 ring-primary-fixed/40" type="button"><span class="material-symbols-outlined text-xl">add_circle</span><span>บันทึกด่วน (+ Quick Log)</span></button><div class="flex items-center gap-space-xs pl-space-xs"><button class="p-2 text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-xl">search</span></button><button class="p-2 text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-container transition-colors relative" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span></button><div class="ml-space-xs flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-soft-mint" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_C-5_6H1N60txQLPD0f3YYCeMHPfbx8H7AU5tseShKVS-U0A9bpV2_glW5QmSt2XJkZsO0UJci73Ulm8oL7v3BoDiap_33vngmydtA95uerN3Guhse3yFcwiPR7JhqltZNvYyFLXAHTmVvOPdjw7VK6ZVqt1KpwEfDRrRc6BNnJ5VRih4ohhNlviH9qOQ6BiicyvFZddvnUbu4HBPfeP3_dROrGT84rIpeuvja6On"></div></div></div></div></header><main class="w-full pt-20 bg-background flex-1 px-gutter-lg pb-margin-lg"><div class="flex flex-col w-full max-w-7xl mx-auto">
+<!-- Top Greeting & Context Bar -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider bg-primary-fixed/50 px-3 py-1 rounded-full inline-flex items-center gap-1.5 border border-primary/20">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+          บันทึกประจำวัน • Daily Log
+        </span>
+<span class="font-label-sm text-label-sm text-outline ml-1">อัปเดตอัตโนมัติ</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">
+        สวัสดีคุณแม่พลอย 🌸 <span class="font-normal text-on-surface-variant text-body-lg block sm:inline sm:ml-1">วันนี้ของน้องพร้อม (6 เดือน 12 วัน)</span>
+</h1>
+</div>
+<!-- Date selector & Quick Mood -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant/40 rounded-full p-1 shadow-sm">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-space-md py-1.5 rounded-full shadow-sm" type="button">วันนี้</button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md px-space-md py-1.5 rounded-full transition-colors" type="button">เมื่อวาน</button>
+<button class="text-on-surface-variant hover:text-on-surface p-1.5 rounded-full flex items-center justify-center transition-colors hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+</button>
+</div>
+<!-- Mood Indicator Pill -->
+<div class="flex items-center gap-space-xs bg-[#FFFDF2] border border-amber-200/70 px-3.5 py-1.5 rounded-full shadow-sm">
+<span class="text-xl">🥰</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-amber-700/80 uppercase font-semibold leading-tight">อารมณ์ตอนนี้น้อง</span>
+<span class="font-label-md text-label-md text-on-surface font-bold leading-tight">ยิ้มแย้ม ร่าเริง</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4 Real-time Metrics Bento Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Last Feeding -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md border border-secondary-fixed/50 shadow-[0_6px_20px_-4px_rgba(253,136,99,0.08)] flex flex-col justify-between relative overflow-hidden group hover:border-secondary transition-all hover:shadow-[0_8px_24px_-4px_rgba(253,136,99,0.16)]">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary-fixed/30 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-lg text-secondary">water_drop</span>
+            การให้นมล่าสุด
+          </span>
+<span class="font-label-sm text-label-sm bg-[#FFF1EB] text-secondary font-bold px-2.5 py-0.5 rounded-full border border-secondary-fixed">2 ชม. ที่แล้ว</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface font-extrabold leading-tight mb-space-xs">
+          10:30 <span class="font-label-md text-label-md text-outline font-normal">น.</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          เต้าขวา 15 นาที + เสริมนมแม่สต๊อกขวด <strong class="text-secondary font-bold">90 มล.</strong>
+</p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-label-sm text-label-sm bg-[#FFF8F5] border border-secondary-fixed/40 px-space-sm py-1.5 rounded-xl">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary">update</span> รอบถัดไป ~13:30 น.
+        </span>
+<span class="text-secondary font-bold">อีก 1 ชม.</span>
+</div>
+</div>
+<!-- Card 2: Last Diaper -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md border border-primary-fixed/60 shadow-[0_6px_20px_-4px_rgba(6,214,160,0.08)] flex flex-col justify-between relative overflow-hidden group hover:border-primary transition-all hover:shadow-[0_8px_24px_-4px_rgba(6,214,160,0.16)]">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary-fixed/30 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-primary font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-lg text-primary">baby_changing_station</span>
+            ผ้าอ้อมล่าสุด
+          </span>
+<span class="font-label-sm text-label-sm bg-[#E9FAF5] text-primary font-bold px-2.5 py-0.5 rounded-full border border-primary-fixed">1 ชม. ที่แล้ว</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface font-extrabold leading-tight mb-space-xs">
+          11:15 <span class="font-label-md text-label-md text-outline font-normal">น.</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          ปัสสาวะ + อุจจาระปกติ <span class="text-primary font-semibold">(เหลืองทอง มัสตาร์ด)</span>
+</p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-label-sm text-label-sm bg-[#F2FCF9] border border-primary-fixed/40 px-space-sm py-1.5 rounded-xl">
+<span class="text-on-surface-variant">ยอดวันนี้</span>
+<span class="font-bold text-primary">ฉี่ 4 • อึ 2 ครั้ง</span>
+</div>
+</div>
+<!-- Card 3: Sleep Status -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md border border-tertiary-fixed/60 shadow-[0_6px_20px_-4px_rgba(55,93,145,0.08)] flex flex-col justify-between relative overflow-hidden group hover:border-tertiary transition-all hover:shadow-[0_8px_24px_-4px_rgba(55,93,145,0.16)]">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-tertiary-fixed/30 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-lg text-tertiary">bedtime</span>
+            การนอนหลับ
+          </span>
+<span class="font-label-sm text-label-sm bg-[#EEF4FF] text-tertiary font-bold px-2.5 py-0.5 rounded-full border border-tertiary-fixed">ตื่นอยู่</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface font-extrabold leading-tight mb-space-xs">
+          ตื่นเมื่อ 09:45 <span class="font-label-md text-label-md text-outline font-normal">น.</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          งีบเช้าไป 1 ชม. 15 นาที • รวมหลับแล้ว <strong class="text-tertiary font-bold">4 ชม. 30 น.</strong>
+</p>
+</div>
+<div class="mt-space-md pt-space-xs flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>เป้าหมาย 14 ชม./วัน</span>
+<span class="font-bold text-tertiary">32%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-tertiary-fixed-dim to-tertiary h-full rounded-full transition-all duration-500" style="width: 32%"></div>
+</div>
+</div>
+</div>
+<!-- Card 4: Total Intake -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md border border-primary-fixed/60 shadow-[0_6px_20px_-4px_rgba(0,104,93,0.08)] flex flex-col justify-between relative overflow-hidden group hover:border-primary transition-all hover:shadow-[0_8px_24px_-4px_rgba(0,104,93,0.16)]">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-soft-mint/20 pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="flex items-center gap-1.5 font-label-sm text-label-sm text-primary font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-lg text-primary">local_cafe</span>
+            ปริมาณนมรวมวันนี้
+          </span>
+<span class="font-label-sm text-label-sm bg-[#E6F8F3] text-primary font-bold px-2.5 py-0.5 rounded-full border border-primary-fixed">62%</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-extrabold">480</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">/ 750 มล.</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+          ขาดอีก 270 มล. ตามเกณฑ์คำนวณน้ำหนักตัวน้อง
+        </p>
+</div>
+<div class="mt-space-md pt-space-xs flex flex-col gap-1">
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+<div class="bg-gradient-to-r from-soft-mint to-primary h-full rounded-full transition-all duration-500" style="width: 62%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline mt-0.5">
+<span>เช้า 180 มล.</span>
+<span>บ่าย-เย็น 300 มล.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Action Drawer / One-Tap Logging Bar -->
+<section class="bg-surface-container-lowest rounded-2xl p-space-md sm:p-space-lg border border-surface-container-highest/60 shadow-[0_4px_20px_rgba(0,0,0,0.03)] mb-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-[#FFF2DE] text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">bolt</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">บันทึกด่วนแบบแตะครั้งเดียว (Quick Log)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">กดเพื่อเริ่มจับเวลาหรือบันทึกทันที</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm sm:gap-space-md"><!-- Action 1: Feeding (Coral / Peach) -->
+<button class="group flex flex-col items-start p-space-md bg-gradient-to-br from-[#FFF5F1] to-[#FFE9E0] hover:from-[#FFEFE9] hover:to-[#FFDFD4] border-2 border-secondary-fixed hover:border-secondary/60 rounded-2xl transition-all duration-500 active:scale-95 text-left shadow-[0_6px_20px_-4px_rgba(253,136,99,0.16)] hover:shadow-[0_8px_24px_-4px_rgba(253,136,99,0.28)] relative overflow-hidden" type="button">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container text-on-secondary flex items-center justify-center mb-space-sm group-hover:scale-110 group-hover:bg-secondary transition-all shadow-sm ring-4 ring-secondary-fixed/50">
+<span class="material-symbols-outlined text-2xl">child_care</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-extrabold flex items-center gap-1">
+<span class="text-secondary font-bold">🍼</span> เริ่มจับเวลาให้นม
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-0.5">เต้าซ้าย / ขวา / ป้อนขวด</span>
+</button>
+
+<!-- Action 2: Diaper (Mint / Emerald) -->
+<button class="group flex flex-col items-start p-space-md bg-gradient-to-br from-[#EEFCF7] to-[#D7F7ED] hover:from-[#E4F9F2] hover:to-[#C6F3E4] border-2 border-primary-fixed hover:border-primary/60 rounded-2xl transition-all duration-500 active:scale-95 text-left shadow-[0_6px_20px_-4px_rgba(6,214,160,0.16)] hover:shadow-[0_8px_24px_-4px_rgba(6,214,160,0.28)] relative overflow-hidden" type="button">
+<div class="w-12 h-12 rounded-2xl bg-soft-mint text-on-primary flex items-center justify-center mb-space-sm group-hover:scale-110 group-hover:bg-primary transition-all shadow-sm ring-4 ring-primary-fixed/50">
+<span class="material-symbols-outlined text-2xl">baby_changing_station</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-extrabold flex items-center gap-1">
+<span class="text-primary font-bold">🧷</span> เปลี่ยนผ้าอ้อม
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-0.5">เปียก / อึ / ทั้งสองอย่าง</span>
+</button>
+
+<!-- Action 3: Sleep (Periwinkle / Indigo) -->
+<button class="group flex flex-col items-start p-space-md bg-gradient-to-br from-[#F2F7FF] to-[#DEECFF] hover:from-[#E8F1FC] hover:to-[#CFE3FF] border-2 border-tertiary-fixed hover:border-tertiary/60 rounded-2xl transition-all duration-500 active:scale-95 text-left shadow-[0_6px_20px_-4px_rgba(55,93,145,0.16)] hover:shadow-[0_8px_24px_-4px_rgba(55,93,145,0.28)] relative overflow-hidden" type="button">
+<div class="w-12 h-12 rounded-2xl bg-tertiary text-on-tertiary flex items-center justify-center mb-space-sm group-hover:scale-110 group-hover:bg-tertiary-container transition-all shadow-sm ring-4 ring-tertiary-fixed/50">
+<span class="material-symbols-outlined text-2xl">hotel</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-extrabold flex items-center gap-1">
+<span class="text-tertiary font-bold">💤</span> บันทึกการนอน
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-0.5">เริ่มงีบ / ตื่นนอน</span>
+</button>
+
+<!-- Action 4: Med / Temp (Sunny Yellow / Amber) -->
+<button class="group flex flex-col items-start p-space-md bg-gradient-to-br from-[#FFFDF0] to-[#FFF4D1] hover:from-[#FFF9DE] hover:to-[#FFEDB8] border-2 border-amber-200/80 hover:border-amber-300 rounded-2xl transition-all duration-500 active:scale-95 text-left shadow-[0_6px_20px_-4px_rgba(255,209,102,0.2)] hover:shadow-[0_8px_24px_-4px_rgba(255,209,102,0.35)] relative overflow-hidden" type="button">
+<div class="w-12 h-12 rounded-2xl bg-sunny-yellow text-amber-900 flex items-center justify-center mb-space-sm group-hover:scale-110 group-hover:bg-amber-100 transition-all shadow-sm ring-4 ring-amber-200/60">
+<span class="material-symbols-outlined text-2xl">thermostat</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-extrabold flex items-center gap-1">
+<span class="text-amber-700 font-bold">📏</span> ยา &amp; อุณหภูมิ
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-0.5">วัดไข้ / วิตามินเสริม</span>
+</button></div>
+</section>
+<!-- Main Content Split Grid: Timeline + Right Widget -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+<!-- Left Stream: Today's Timeline (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col bg-surface-container-lowest rounded-2xl p-space-md sm:p-space-lg border border-surface-container-highest/60 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-between pb-space-md mb-space-md border-b border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-base">schedule</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">ไทม์ไลน์บันทึกกิจกรรมประจำวัน</h2>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ตัวกรอง:</span>
+<button class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-xs" type="button">ทั้งหมด</button>
+</div>
+</div>
+<!-- Vertical Timeline Entries -->
+<div class="relative pl-6 sm:pl-8 flex flex-col gap-space-md">
+<!-- Connecting Line -->
+<div class="absolute left-2.5 sm:left-3.5 top-3 bottom-3 w-0.5 bg-gradient-to-b from-primary-fixed-dim via-tertiary-fixed to-secondary-fixed"></div>
+<!-- Event 1: 11:15 Diaper -->
+<div class="relative flex items-start gap-space-md group">
+<div class="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full bg-soft-mint text-on-primary flex items-center justify-center ring-4 ring-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-xs font-bold">clean_hands</span>
+</div>
+<div class="flex-1 bg-[#F2FBF8] border border-primary-fixed/40 p-space-md rounded-2xl transition-all group-hover:border-primary/50 group-hover:bg-[#EAF8F3]">
+<div class="flex flex-wrap items-center justify-between gap-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">11:15 น.</span>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-0.5 rounded-full font-semibold border border-primary/20">เปลี่ยนผ้าอ้อม</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-sm text-primary">face_3</span> โดย คุณแม่
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              ปัสสาวะ &amp; อุจจาระปกติ ลักษณะนุ่ม ไม่เหลว (สีเหลืองทองสุขภาพดี)
+            </p>
+</div>
+</div>
+<!-- Event 2: 10:30 Feeding -->
+<div class="relative flex items-start gap-space-md group">
+<div class="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center ring-4 ring-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-xs font-bold">child_care</span>
+</div>
+<div class="flex-1 bg-[#FFF7F4] border border-secondary-fixed/50 p-space-md rounded-2xl transition-all group-hover:border-secondary/50 group-hover:bg-[#FFECE4]">
+<div class="flex flex-wrap items-center justify-between gap-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">10:30 น.</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-secondary font-bold px-2.5 py-0.5 rounded-full border border-secondary/20">ให้นมแม่ &amp; นมขวด</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-sm text-secondary">face</span> โดย คุณพ่อ
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              ให้นมแม่จากสต๊อกขวด <span class="font-bold text-secondary bg-[#FFE9DF] px-1.5 py-0.5 rounded-md">90 ml</span> ร่วมกับเข้าเต้าขวา 15 นาที ดูดดี ไม่งอแง
+            </p>
+</div>
+</div>
+<!-- Event 3: 08:30 - 09:45 Sleep Nap 1 -->
+<div class="relative flex items-start gap-space-md group">
+<div class="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center ring-4 ring-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-xs font-bold">bedtime</span>
+</div>
+<div class="flex-1 bg-[#F4F8FD] border border-tertiary-fixed/50 p-space-md rounded-2xl transition-all group-hover:border-tertiary/50 group-hover:bg-[#EAF1FB]">
+<div class="flex flex-wrap items-center justify-between gap-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">08:30 - 09:45 น.</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant px-2.5 py-0.5 rounded-full font-bold border border-tertiary/20">งีบเช้า (Nap 1)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold bg-[#E1EDFC] px-2 py-0.5 rounded-full">1 ชม. 15 นาที</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              เปิดเพลงกล่อม White Noise หลับสนิท ตื่นเองตามธรรมชาติไม่มีสะดุ้ง
+            </p>
+</div>
+</div>
+<!-- Event 4: 07:00 Nursing -->
+<div class="relative flex items-start gap-space-md group">
+<div class="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center ring-4 ring-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-xs font-bold">water_drop</span>
+</div>
+<div class="flex-1 bg-[#FFF7F4] border border-secondary-fixed/50 p-space-md rounded-2xl transition-all group-hover:border-secondary/50 group-hover:bg-[#FFECE4]">
+<div class="flex flex-wrap items-center justify-between gap-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">07:00 น.</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-secondary font-bold px-2.5 py-0.5 rounded-full border border-secondary/20">เข้าเต้าหลังตื่น</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-sm text-secondary">face_3</span> โดย คุณแม่
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              นมแม่เข้าเต้าซ้าย 20 นาทีเต็ม อิ่มสบายท้อง
+            </p>
+</div>
+</div>
+<!-- Event 5: 06:45 Wake up -->
+<div class="relative flex items-start gap-space-md group">
+<div class="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full bg-sunny-yellow text-amber-900 flex items-center justify-center ring-4 ring-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-xs font-bold">sunny</span>
+</div>
+<div class="flex-1 bg-[#FFFDF5] border border-amber-200/60 p-space-md rounded-2xl transition-all group-hover:border-amber-300 group-hover:bg-[#FFF9EA]">
+<div class="flex flex-wrap items-center justify-between gap-space-xs mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">06:45 น.</span>
+<span class="font-label-sm text-label-sm bg-[#FFEBB8] text-amber-900 font-bold px-2.5 py-0.5 rounded-full border border-amber-300/40">ตื่นนอนเช้า</span>
+</div>
+<span class="font-label-sm text-label-sm text-amber-700 font-semibold">☀️ เช้าวันใหม่</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              ตื่นนอนตอนเช้าด้วยรอยยิ้ม อารมณ์ดี ส่งเสียงอ้อแอ้ทักทาย
+            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side Widgets (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Smart Assistant Recommendation Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md border border-amber-200/80 shadow-[0_4px_20px_rgba(255,209,102,0.12)] relative overflow-hidden">
+<div class="flex items-center gap-space-xs mb-space-sm text-amber-800">
+<div class="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg text-amber-600">lightbulb</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold">Smart Assistant Note</span>
+</div>
+<div class="p-space-sm bg-[#FFFBF0] border border-amber-200/70 rounded-xl text-on-secondary-fixed-variant mb-space-sm">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider block mb-1 text-amber-800">💡 คำแนะนำสำหรับช่วงวัย 6 เดือน</span>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            สามารถเริ่มแนะนำอาหารเสริมมื้อแรก (Solid Food) เช่น ข้าวกล้องบดผสมนมแม่ หรือฟักทองบดละเอียด สังเกตปฏิกิริยาการแพ้ 3-5 วันต่อหนึ่งเมนู
+          </p>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-space-xs">
+<span class="text-[11px] text-outline">แหล่งข้อมูล: กรมอนามัย &amp; AAP</span>
+<button class="text-primary hover:text-primary-container font-bold flex items-center gap-0.5 transition-colors" type="button">
+            ดูเมนูแนะนำ <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Today's Routine Checklist -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md border border-surface-container-highest/60 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-base">checklist</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">รายการประจำวัน</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-0.5 rounded-full font-bold border border-primary/20">1/3 เสร็จแล้ว</span>
+</div>
+<div class="flex flex-col gap-space-sm mt-space-sm">
+<!-- Item 1: Completed -->
+<div class="flex items-center justify-between p-space-sm bg-[#F2FCF9] border border-primary-fixed/50 rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface line-through text-outline font-medium">วิตามิน D เสริม (400 IU)</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">ให้พร้อมนมเช้า 07:15 น.</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-[#E0F8F1] px-2 py-0.5 rounded-full">เสร็จแล้ว</span>
+</div>
+<!-- Item 2: In Progress -->
+<div class="flex items-center justify-between p-space-sm bg-[#FFF7F4] border border-secondary-fixed/60 rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center shrink-0 font-bold font-label-sm text-label-sm border border-secondary/20">
+                15m
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">ฝึก Tummy Time 20 นาที</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">ทำไปแล้ว 15 นาที (ขาดอีก 5 น.)</span>
+</div>
+</div>
+<button class="p-1 text-secondary hover:bg-secondary-fixed/50 rounded-full transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">play_circle</span>
+</button>
+</div>
+<!-- Item 3: Pending -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low border border-surface-container-highest/60 rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">อาบน้ำตอนเย็น &amp; นวดสัมผัส</span>
+<span class="font-label-sm text-label-sm text-outline">กำหนดเวลาประมาณ 17:30 น.</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-medium bg-surface-container-highest/70 px-2 py-0.5 rounded-full">รอทำ</span>
+</div>
+</div>
+<!-- Add Custom Checklist Item -->
+<button class="w-full mt-space-md py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container border border-surface-container-highest/70 text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+          เพิ่มสิ่งที่ต้องทำ
+        </button>
+</div>
+<!-- Quick Co-parenting Sync Note -->
+<div class="bg-gradient-to-r from-[#F0FAF7] to-[#E8F8F4] border border-primary-fixed/50 rounded-2xl p-space-md flex items-center gap-space-md shadow-xs">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0 shadow-xs">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold">บันทึกร่วมกับ 'คุณพ่อบอย'</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">ซิงค์กิจกรรมล่าสุดเมื่อ 15 นาทีก่อน</span>
+</div>
+</div>
+</div>
+</section>
+</div></main></div>
+
+</body></html>

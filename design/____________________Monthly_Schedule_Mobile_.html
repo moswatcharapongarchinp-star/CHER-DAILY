@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary": "#ffffff", "pure-card": "#FFFFFF", "on-tertiary-fixed-variant": "#1f477a", "secondary": "#9f4122", "primary-fixed": "#8cf5e4", "tertiary-fixed-dim": "#a7c8ff", "surface-cream": "#FAFAFA", "cream-canvas": "#FFFDF9", "soft-mint": "#06D6A0", "surface-container-low": "#f0f5f2", "sunny-yellow": "#FFD166", "on-tertiary-fixed": "#001b3b", "tertiary": "#375d91", "surface-container-high": "#e4e9e7", "outline-variant": "#bcc9c6", "on-background": "#171d1b", "surface-container": "#eaefec", "on-primary-fixed": "#00201c", "on-primary-container": "#f4fffb", "inverse-surface": "#2c3130", "tertiary-container": "#5176ac", "on-secondary-container": "#722104", "secondary-fixed": "#ffdbd0", "tertiary-fixed": "#d5e3ff", "surface-container-lowest": "#ffffff", "inverse-primary": "#6fd8c8", "surface-variant": "#dfe4e1", "primary-fixed-dim": "#6fd8c8", "inverse-on-surface": "#edf2ef", "on-tertiary": "#ffffff", "error": "#ba1a1a", "outline": "#6d7a77", "on-error-container": "#93000a", "on-surface-variant": "#3d4947", "secondary-fixed-dim": "#ffb59e", "primary-container": "#008376", "text-primary": "#1E2429", "surface-tint": "#006a60", "on-secondary-fixed": "#3a0b00", "surface": "#f6faf8", "text-muted": "#6C7A82", "on-secondary": "#ffffff", "on-surface": "#171d1b", "secondary-container": "#fd8863", "on-primary-fixed-variant": "#005048", "on-tertiary-container": "#fefcff", "primary": "#00685d", "surface-dim": "#d6dbd9", "background": "#f6faf8", "on-secondary-fixed-variant": "#7f2a0d", "error-container": "#ffdad6", "surface-container-highest": "#dfe4e1", "surface-bright": "#f6faf8", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter-lg": "2rem", "margin": "1.25rem", "gutter": "1rem", "space-lg": "1.5rem", "gutter-md": "1.5rem", "space-xs": "0.25rem", "space-xl": "2.25rem", "margin-lg": "3rem", "space-sm": "0.5rem", "margin-md": "2rem", "space-md": "1rem" }, "fontFamily": { "display-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, "fontSize": { "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shadow-sm"><span class="material-symbols-outlined text-[20px]">child_care</span></div><div class="flex flex-col"><span class="font-label-sm text-text-muted">บันทึกของลูกน้อย</span><span class="font-headline-sm text-text-primary tracking-tight">น้องพร้อม</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high/60 transition-colors relative"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-20">
+<!-- Top Calendar Header & Quick Controls -->
+<section class="px-margin pt-space-sm pb-space-xs flex flex-col gap-space-md">
+<!-- Month Switcher & Title -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-lg text-text-primary">พฤศจิกายน 2567</span>
+<span class="w-2 h-2 rounded-full bg-soft-mint animate-pulse"></span>
+</div>
+<span class="font-label-sm text-text-muted">น้องพร้อม • วัย 6 เดือน 12 วัน</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full shadow-sm">
+<button aria-label="เดือนก่อนหน้า" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95" id="prev-month-btn">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="px-2.5 py-1 rounded-full text-primary font-label-sm hover:bg-surface-container-highest transition-colors font-bold" id="today-btn">
+          วันนี้
+        </button>
+<button aria-label="เดือนถัดไป" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95" id="next-month-btn">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- View Mode Toggle: Calendar Grid vs Schedule List -->
+<div class="flex p-1 bg-surface-container rounded-full max-w-xs shadow-inner">
+<button class="flex-1 py-1.5 px-3 rounded-full bg-pure-card text-primary shadow-sm font-label-md flex items-center justify-center gap-1.5 transition-all" id="btn-view-cal">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>ตารางปฏิทิน</span>
+</button>
+<button class="flex-1 py-1.5 px-3 rounded-full text-text-muted hover:text-text-primary font-label-md flex items-center justify-center gap-1.5 transition-all" id="btn-view-list">
+<span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
+<span>รายการนัดหมาย</span>
+</button>
+</div>
+<!-- Category Filter Chips (Horizontal Scrollable) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-margin px-margin">
+<button class="filter-chip active flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md shrink-0 shadow-sm transition-all" data-type="all">
+<span>ทั้งหมด</span>
+<span class="px-1.5 py-0.2 rounded-full bg-on-primary/20 text-on-primary text-[10px]">5</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-md shrink-0 transition-all hover:bg-surface-container-high" data-type="vaccine">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>วัคซีน</span>
+<span class="text-text-muted text-[11px]">(2)</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-md shrink-0 transition-all hover:bg-surface-container-high" data-type="doctor">
+<span class="w-2 h-2 rounded-full bg-sunny-yellow"></span>
+<span>พบแพทย์</span>
+<span class="text-text-muted text-[11px]">(1)</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-md shrink-0 transition-all hover:bg-surface-container-high" data-type="activity">
+<span class="w-2 h-2 rounded-full bg-soft-mint"></span>
+<span>กิจกรรม</span>
+<span class="text-text-muted text-[11px]">(2)</span>
+</button>
+</div>
+</section>
+<!-- Compact Monthly Calendar Card -->
+<section class="px-margin mt-space-sm">
+<div class="bg-pure-card rounded-lg p-space-md shadow-[0_4px_24px_-4px_rgba(255,138,101,0.08),0_2px_8px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-sm">
+<!-- Days of Week Header -->
+<div class="grid grid-cols-7 text-center font-label-sm text-text-muted">
+<span class="text-secondary/70">อา</span>
+<span>จ</span>
+<span>อ</span>
+<span>พ</span>
+<span>พฤ</span>
+<span>ศ</span>
+<span class="text-tertiary">ส</span>
+</div>
+<!-- Days Grid (Nov 2024 starts on Friday) -->
+<div class="grid grid-cols-7 gap-y-1.5 text-center font-label-md">
+<!-- Oct overflow days -->
+<div class="py-1 text-outline-variant/60 font-body-sm">27</div>
+<div class="py-1 text-outline-variant/60 font-body-sm">28</div>
+<div class="py-1 text-outline-variant/60 font-body-sm">29</div>
+<div class="py-1 text-outline-variant/60 font-body-sm">30</div>
+<div class="py-1 text-outline-variant/60 font-body-sm">31</div>
+<!-- Nov 1 - 2 -->
+<div class="py-1 text-on-surface font-body-md">1</div>
+<div class="py-1 text-on-surface font-body-md">2</div>
+<!-- Row 2: Nov 3 - 9 -->
+<div class="py-1 text-on-surface font-body-md">3</div>
+<div class="py-1 text-on-surface font-body-md">4</div>
+<div class="py-1 text-on-surface font-body-md">5</div>
+<div class="py-1 text-on-surface font-body-md">6</div>
+<div class="py-1 text-on-surface font-body-md">7</div>
+<div class="py-1 text-on-surface font-body-md">8</div>
+<div class="py-1 text-on-surface font-body-md">9</div>
+<!-- Row 3: Nov 10 - 16 -->
+<div class="py-1 text-on-surface font-body-md">10</div>
+<div class="py-1 text-on-surface font-body-md">11</div>
+<div class="py-1 text-on-surface font-body-md">12</div>
+<div class="py-1 text-on-surface font-body-md">13</div>
+<div class="py-1 text-on-surface font-body-md">14</div>
+<div class="py-1 text-on-surface font-body-md">15</div>
+<div class="py-1 text-on-surface font-body-md">16</div>
+<!-- Row 4: Nov 17 - 23 -->
+<div class="py-1 text-on-surface font-body-md">17</div>
+<div class="py-1 text-on-surface font-body-md">18</div>
+<div class="py-1 text-on-surface font-body-md">19</div>
+<div class="py-1 text-on-surface font-body-md">20</div>
+<div class="py-1 text-on-surface font-body-md">21</div>
+<div class="py-1 text-on-surface font-body-md">22</div>
+<div class="py-1 text-on-surface font-body-md">23</div>
+<!-- Row 5: Nov 24 - 30 (Highlight Dates) -->
+<!-- 24: Today -->
+<div class="flex flex-col items-center justify-center py-0.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-text-primary font-bold shadow-sm">
+            24
+          </div>
+<span class="text-[9px] text-text-muted mt-0.5">วันนี้</span>
+</div>
+<!-- 25: Highlight Vaccine Day -->
+<div class="flex flex-col items-center justify-center py-0.5">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container font-bold flex items-center justify-center shadow-md scale-105">
+            25
+          </div>
+<div class="flex items-center gap-0.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+</div>
+<div class="py-1 text-on-surface font-body-md">26</div>
+<div class="py-1 text-on-surface font-body-md">27</div>
+<!-- 28: Swim class -->
+<div class="flex flex-col items-center justify-center py-0.5">
+<div class="w-8 h-8 rounded-full bg-surface-cream text-text-primary font-bold flex items-center justify-center">
+            28
+          </div>
+<div class="flex items-center gap-0.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-soft-mint"></span>
+</div>
+</div>
+<div class="py-1 text-on-surface font-body-md">29</div>
+<div class="py-1 text-on-surface font-body-md">30</div>
+</div>
+<!-- Subtle Legend Strip -->
+<div class="pt-2 flex items-center justify-center gap-4 bg-surface-container-low/70 py-1.5 px-3 rounded-full text-[11px] text-text-muted">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary-container"></span> วัคซีน</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-soft-mint"></span> กิจกรรม</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span> ตรวจสุขภาพ</span>
+</div>
+</div>
+</section>
+<!-- Featured Upcoming Hero Card (Tomorrow's Key Milestone) -->
+<section class="px-margin mt-space-md">
+<div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-secondary-fixed via-pure-card to-surface-container-low p-space-lg shadow-[0_12px_32px_-4px_rgba(253,136,99,0.18)]">
+<!-- Decorative Pastel Glow Sphere -->
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+<!-- Badge & Countdown -->
+<div class="flex items-center justify-between mb-space-sm relative z-10">
+<span class="px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-sm tracking-wide shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">notifications_active</span>
+          นัดสำคัญถัดไป • อีก 1 วัน
+        </span>
+<span class="font-label-sm text-on-secondary-fixed-variant bg-secondary-fixed-dim/60 px-2 py-0.5 rounded-full font-bold">
+          พรุ่งนี้เช้า
+        </span>
+</div>
+<!-- Main Info -->
+<div class="flex items-start gap-space-md relative z-10">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">vaccines</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h2 class="font-headline-sm text-text-primary tracking-tight truncate">วัคซีน 6 เดือน</h2>
+<p class="font-body-sm text-on-secondary-fixed-variant font-medium mt-0.5">DTP-HB-Hib (เข็ม 3) + หยอดไวรัสโรต้า</p>
+</div>
+</div>
+<!-- Time & Clinic Metadata -->
+<div class="mt-space-md bg-pure-card/85 backdrop-blur-md rounded-DEFAULT p-space-sm flex flex-col gap-2 relative z-10">
+<div class="flex items-center gap-2 text-text-primary font-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">schedule</span>
+<span class="font-semibold">จันทร์ 25 พ.ย. 2567 • 09:30 - 10:30 น.</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted font-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">local_hospital</span>
+<span class="truncate">รพ.กรุงเทพ คลินิกเด็กดี (พญ. วราภรณ์)</span>
+</div>
+</div>
+<!-- Action Buttons Cluster (One-handed Ergonomics) -->
+<div class="mt-space-md grid grid-cols-2 gap-space-sm relative z-10">
+<button class="h-10 rounded-full bg-pure-card text-on-surface-variant font-label-md flex items-center justify-center gap-1.5 shadow-sm hover:bg-surface-container-lowest active:scale-95 transition-all">
+<span class="material-symbols-outlined text-secondary text-[16px]">checklist</span>
+<span>ของที่ต้องเตรียม</span>
+</button>
+<button class="h-10 rounded-full bg-secondary-container text-on-secondary-container font-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" id="alert-toggle-btn">
+<span class="material-symbols-outlined text-[16px]">alarm_on</span>
+<span>เตือนล่วงหน้า 2 ชม.</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Monthly Schedule / Appointment Stream -->
+<section class="px-margin mt-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-text-primary">กำหนดการในเดือนนี้ &amp; เดือนหน้า</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-text-muted font-label-sm">4 รายการ</span>
+</div>
+<button class="font-label-sm text-primary font-semibold flex items-center gap-0.5">
+<span>ซิงก์ปฏิทิน</span>
+<span class="material-symbols-outlined text-[14px]">sync</span>
+</button>
+</div>
+<!-- Timeline Wrapper -->
+<div class="relative flex flex-col gap-space-md before:absolute before:left-5 before:top-4 before:bottom-4 before:w-0.5 before:bg-surface-container-highest">
+<!-- Item 1: 25 Nov (Tomorrow / Vaccine) -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Node Icon -->
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 z-10 shadow-sm ring-4 ring-surface">
+<span class="material-symbols-outlined text-[20px]">vaccines</span>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-pure-card p-space-md rounded-DEFAULT shadow-[0_2px_12px_-2px_rgba(30,36,41,0.04)] flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed-dim/60 text-on-secondary-fixed-variant font-label-sm font-semibold">วัคซีนสำคัญ</span>
+<span class="font-label-sm text-secondary font-bold">พรุ่งนี้ 09:30 น.</span>
+</div>
+<span class="font-headline-sm text-text-primary">ฉีดวัคซีน 6 เดือน &amp; ตรวจสุขภาพ</span>
+<p class="font-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+<span>คลินิกเด็กดี รพ.กรุงเทพ • อาคาร A ชั้น 3</span>
+</p>
+<div class="flex items-center gap-2 mt-1 pt-2 bg-surface-container-low/50 px-2 py-1 rounded-sm">
+<div class="w-5 h-5 rounded-full bg-secondary-container/40 flex items-center justify-center text-[10px] text-on-secondary-container font-bold">
+              พ
+            </div>
+<span class="font-label-sm text-text-muted">พญ. วราภรณ์ สุขเกษม (กุมารแพทย์)</span>
+</div>
+</div>
+</div>
+<!-- Item 2: 28 Nov (Activity / Swimming) -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Node Icon -->
+<div class="w-10 h-10 rounded-full bg-soft-mint/20 text-soft-mint flex items-center justify-center shrink-0 z-10 shadow-sm ring-4 ring-surface">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">pool</span>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-pure-card p-space-md rounded-DEFAULT shadow-[0_2px_12px_-2px_rgba(30,36,41,0.04)] flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-full bg-soft-mint/20 text-on-surface font-label-sm font-semibold">กิจกรรมเสริมพัฒนาการ</span>
+<span class="font-label-sm text-text-muted">พฤ. 28 พ.ย. • 15:00 น.</span>
+</div>
+<span class="font-headline-sm text-text-primary">คลาสว่ายน้ำทารก (Baby Aqua Fun)</span>
+<p class="font-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">pin_drop</span>
+<span>ศูนย์พัฒนาการเด็ก BabyPool สุขุมวิท</span>
+</p>
+<div class="flex items-center justify-between mt-1 text-text-muted font-body-sm">
+<span class="flex items-center gap-1 text-[11px] text-text-primary bg-surface-container-low px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px] text-soft-mint">check_circle</span>
+              เตรียมชุดว่ายน้ำ &amp; ผ้าเช็ดตัวอุ่น
+            </span>
+</div>
+</div>
+</div>
+<!-- Item 3: 5 Dec (Health Follow-up) -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Node Icon -->
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0 z-10 shadow-sm ring-4 ring-surface">
+<span class="material-symbols-outlined text-[20px]">stethoscope</span>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-pure-card p-space-md rounded-DEFAULT shadow-[0_2px_12px_-2px_rgba(30,36,41,0.04)] flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/40 text-on-tertiary-fixed-variant font-label-sm font-semibold">ตรวจสุขภาพ</span>
+<span class="font-label-sm text-text-muted">พฤ. 5 ธ.ค. • 10:00 น.</span>
+</div>
+<span class="font-headline-sm text-text-primary">ติดตามผลไข้หลังวัคซีน &amp; ชั่งน้ำหนัก</span>
+<p class="font-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">video_call</span>
+<span>ปรึกษาออนไลน์ (Teleconsultation ผ่าน LittleSteps)</span>
+</p>
+</div>
+</div>
+<!-- Item 4: 15 Dec (Doctor Visit - 7 Months) -->
+<div class="relative flex items-start gap-space-md group">
+<!-- Node Icon -->
+<div class="w-10 h-10 rounded-full bg-sunny-yellow/30 text-secondary flex items-center justify-center shrink-0 z-10 shadow-sm ring-4 ring-surface">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+</div>
+<!-- Card -->
+<div class="flex-1 bg-pure-card p-space-md rounded-DEFAULT shadow-[0_2px_12px_-2px_rgba(30,36,41,0.04)] flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded-full bg-sunny-yellow/30 text-on-surface font-label-sm font-semibold">พบแพทย์</span>
+<span class="font-label-sm text-text-muted">อา. 15 ธ.ค. • 11:00 น.</span>
+</div>
+<span class="font-headline-sm text-text-primary">ตรวจประเมินพัฒนาการวัย 7 เดือน</span>
+<p class="font-body-sm text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+<span>รพ.สมิติเวช ศรีนครินทร์</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Doctor Notes & Questions to Ask (Interactive Delight State) -->
+<section class="px-margin mt-space-lg">
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+</div>
+<span class="font-headline-sm text-text-primary">คำถามที่เตรียมถามหมอ</span>
+</div>
+<button class="font-label-sm text-primary font-bold flex items-center gap-1 hover:underline" id="add-question-btn">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>เพิ่มข้อสงสัย</span>
+</button>
+</div>
+<!-- Question List Items -->
+<div class="flex flex-col gap-2 mt-1">
+<!-- Question Item 1 -->
+<label class="flex items-start gap-2.5 bg-pure-card p-space-sm rounded-DEFAULT cursor-pointer shadow-sm transition-all hover:bg-surface-container-lowest">
+<input checked="" class="mt-1 w-4 h-4 rounded-sm text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox">
+<div class="flex-1 flex flex-col">
+<span class="font-body-md text-text-primary line-through text-text-muted">ปรึกษาเรื่องน้ำหนักขึ้นน้อยในเดือนนี้ (เกณฑ์ปกติไหม)</span>
+<span class="font-label-sm text-primary font-medium mt-0.5">ตอบแล้ว: อยู่ในเปอร์เซ็นไทล์ที่ 45 ถือว่าสมส่วนดี</span>
+</div>
+</label>
+<!-- Question Item 2 -->
+<label class="flex items-start gap-2.5 bg-pure-card p-space-sm rounded-DEFAULT cursor-pointer shadow-sm transition-all hover:bg-surface-container-lowest">
+<input class="mt-1 w-4 h-4 rounded-sm text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox">
+<div class="flex-1 flex flex-col">
+<span class="font-body-md text-text-primary">เริ่มมื้ออาหารเสริม (Solid Foods) เพิ่มเป็น 2 มื้อได้หรือยัง?</span>
+<span class="font-label-sm text-text-muted mt-0.5">เตรียมถามในวันพรุ่งนี้</span>
+</div>
+</label>
+<!-- Question Item 3 -->
+<label class="flex items-start gap-2.5 bg-pure-card p-space-sm rounded-DEFAULT cursor-pointer shadow-sm transition-all hover:bg-surface-container-lowest">
+<input class="mt-1 w-4 h-4 rounded-sm text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox">
+<div class="flex-1 flex flex-col">
+<span class="font-body-md text-text-primary">อาการคันเหงือกช่วงนี้ เป็นสัญญาณฟันน้ำนมซี่แรกขึ้นใช่ไหม?</span>
+<span class="font-label-sm text-text-muted mt-0.5">เตรียมถามในวันพรุ่งนี้</span>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Floating Action Button (FAB) for Adding Appointment -->
+<div class="fixed bottom-20 right-5 z-40">
+<button aria-label="เพิ่มนัดหมายใหม่" class="h-14 px-5 rounded-full bg-primary text-on-primary shadow-[0_10px_24px_-2px_rgba(0,104,93,0.35)] flex items-center gap-2 active:scale-95 transition-transform hover:shadow-lg" id="fab-add-appointment">
+<span class="material-symbols-outlined text-[24px]">add</span>
+<span class="font-label-lg font-bold">นัดหมายใหม่</span>
+</button>
+</div>
+</div>
+<script>
+  // Simple view toggle interaction
+  const btnCal = document.getElementById('btn-view-cal');
+  const btnList = document.getElementById('btn-view-list');
+
+  if (btnCal && btnList) {
+    btnCal.addEventListener('click', () => {
+      btnCal.className = 'flex-1 py-1.5 px-3 rounded-full bg-pure-card text-primary shadow-sm font-label-md flex items-center justify-center gap-1.5 transition-all';
+      btnList.className = 'flex-1 py-1.5 px-3 rounded-full text-text-muted hover:text-text-primary font-label-md flex items-center justify-center gap-1.5 transition-all';
+    });
+
+    btnList.addEventListener('click', () => {
+      btnList.className = 'flex-1 py-1.5 px-3 rounded-full bg-pure-card text-primary shadow-sm font-label-md flex items-center justify-center gap-1.5 transition-all';
+      btnCal.className = 'flex-1 py-1.5 px-3 rounded-full text-text-muted hover:text-text-primary font-label-md flex items-center justify-center gap-1.5 transition-all';
+    });
+  }
+
+  // Filter chips interaction
+  const filterChips = document.querySelectorAll('.filter-chip');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary');
+        c.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      chip.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Reminder feedback toggle
+  const alertBtn = document.getElementById('alert-toggle-btn');
+  if (alertBtn) {
+    alertBtn.addEventListener('click', () => {
+      const isSet = alertBtn.getAttribute('data-active') === 'true';
+      if (!isSet) {
+        alertBtn.setAttribute('data-active', 'true');
+        alertBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">done</span><span>ตั้งเตือนแล้ว!</span>';
+        alertBtn.className = 'h-10 rounded-full bg-soft-mint text-on-surface font-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all font-bold';
+      } else {
+        alertBtn.setAttribute('data-active', 'false');
+        alertBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">alarm_on</span><span>เตือนล่วงหน้า 2 ชม.</span>';
+        alertBtn.className = 'h-10 rounded-full bg-secondary-container text-on-secondary-container font-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all';
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] h-full gap-0.5 text-on-surface-variant transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-sm">แดชบอร์ด</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-full gap-0.5 text-on-surface-variant transition-colors" data-path="logs" href="#"><span class="material-symbols-outlined text-[22px]">edit_note</span><span class="font-label-sm">บันทึก</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-full gap-0.5 transition-colors text-primary font-bold" data-path="calendar" href="#"><span class="material-symbols-outlined text-[22px]">event</span><span class="font-label-sm">ตารางนัด</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-full gap-0.5 text-on-surface-variant transition-colors" data-path="growth" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-sm">พัฒนาการ</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-full gap-0.5 text-on-surface-variant transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px]">manage_accounts</span><span class="font-label-sm">โปรไฟล์</span></a></div></nav>
+
+</body></html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="th"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "tertiary-fixed-dim": "#a7c8ff",
+        "surface-cream": "#FAFAFA",
+        "primary-fixed-dim": "#6fd8c8",
+        "on-background": "#171d1b",
+        "surface-container-highest": "#dfe4e1",
+        "on-secondary-fixed": "#3a0b00",
+        "on-tertiary-fixed-variant": "#1f477a",
+        "on-primary-container": "#f4fffb",
+        "on-secondary-container": "#722104",
+        "secondary-container": "#fd8863",
+        "background": "#f6faf8",
+        "on-secondary": "#ffffff",
+        "on-tertiary": "#ffffff",
+        "text-primary": "#1E2429",
+        "secondary-fixed-dim": "#ffb59e",
+        "sunny-yellow": "#FFD166",
+        "surface-tint": "#006a60",
+        "surface-container-high": "#e4e9e7",
+        "text-muted": "#6C7A82",
+        "on-secondary-fixed-variant": "#7f2a0d",
+        "surface-container-lowest": "#ffffff",
+        "tertiary": "#375d91",
+        "surface-dim": "#d6dbd9",
+        "surface-container": "#eaefec",
+        "outline-variant": "#bcc9c6",
+        "on-error": "#ffffff",
+        "on-primary-fixed": "#00201c",
+        "on-primary": "#ffffff",
+        "outline": "#6d7a77",
+        "inverse-surface": "#2c3130",
+        "error-container": "#ffdad6",
+        "on-tertiary-fixed": "#001b3b",
+        "primary": "#00685d",
+        "on-error-container": "#93000a",
+        "soft-mint": "#06D6A0",
+        "inverse-on-surface": "#edf2ef",
+        "primary-container": "#008376",
+        "secondary-fixed": "#ffdbd0",
+        "on-primary-fixed-variant": "#005048",
+        "tertiary-container": "#5176ac",
+        "surface": "#f6faf8",
+        "pure-card": "#FFFFFF",
+        "primary-fixed": "#8cf5e4",
+        "surface-container-low": "#f0f5f2",
+        "error": "#ba1a1a",
+        "surface-variant": "#dfe4e1",
+        "on-tertiary-container": "#fefcff",
+        "cream-canvas": "#FFFDF9",
+        "tertiary-fixed": "#d5e3ff",
+        "on-surface-variant": "#3d4947",
+        "on-surface": "#171d1b",
+        "surface-bright": "#f6faf8",
+        "secondary": "#9f4122",
+        "inverse-primary": "#6fd8c8"
+      },
+      borderRadius: {
+        DEFAULT: "1rem",
+        lg: "1.75rem",
+        xl: "2.5rem",
+        full: "9999px"
+      },
+      spacing: {
+        gutter: "1rem",
+        "space-xs": "0.25rem",
+        "space-sm": "0.5rem",
+        "space-md": "1rem",
+        "space-lg": "1.5rem",
+        "space-xl": "2.25rem",
+        margin: "1.25rem",
+        "margin-md": "2rem",
+        "margin-lg": "3rem"
+      },
+      fontFamily: {
+        body: ["Plus Jakarta Sans", "sans-serif"],
+        headline: ["Plus Jakarta Sans", "sans-serif"]
+      }
+    }
+  }
+};</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style></head><body class="bg-surface font-body text-body-md text-on-surface flex flex-col min-h-screen antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl border-b border-outline-variant/20 shadow-xs"><div class="h-20 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button class="min-h-[44px] flex items-center gap-space-sm py-1.5 pr-3.5 pl-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/40 transition-all text-left shadow-xs" type="button"><div class="w-9 h-9 rounded-full bg-emerald-50 text-primary border border-emerald-100 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[20px]">child_care</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-1"><span class="font-headline text-[15px] font-semibold text-on-surface truncate">น้องพร้อม</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span></div><span class="text-[11px] font-medium text-primary truncate flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-soft-mint animate-pulse"></span>กำลังนอนหลับ • อีก 45 น. นม</span></div></button></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-surface-container-lowest border border-outline-variant/30 hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant transition-colors relative shadow-xs" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span></button><div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-xs"><span class="material-symbols-outlined text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface flex-grow"><div class="flex flex-col w-full px-margin pb-space-lg gap-space-lg">
+<!-- Active Baby Profile Card -->
+<section class="relative w-full rounded-lg bg-surface-container-lowest border border-outline-variant/25 p-space-md shadow-[0px_8px_24px_-4px_rgba(0,104,93,0.06),0px_1px_3px_0px_rgba(0,0,0,0.02)] overflow-hidden">
+<!-- Vibrant Pastel Subtle Glow Accents -->
+<div class="absolute -top-14 -right-14 w-40 h-40 rounded-full bg-emerald-100/50 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-14 -left-14 w-36 h-36 rounded-full bg-orange-100/60 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<!-- Baby Photo & Key Identification -->
+<div class="flex items-center gap-space-md">
+<div class="relative flex-shrink-0">
+<img class="w-20 h-20 rounded-full object-cover ring-3 ring-emerald-100 shadow-[0px_4px_16px_rgba(0,104,93,0.12)]" data-alt="Close up tender portrait of a happy 6-month-old Thai baby boy smiling warmly wrapped in soft organic oatmeal linen blanket, gentle nursery ambient morning daylight, pastel sage and warm terracotta soft focus background, ultra-sharp detail, joyful eye contact" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy1g2_Qmmcvs_Uv-DR6mfsckMq0soLp34LrWufwJ2EKgfVkO9KbjsBSUNz7WqqSrDET4VIeDo4ntLZHCTMGC0hOFNjjR8Isd6UNK9PiXntV2_K-XaqY0XafHelmHBRy-abaKLZHIP2MpAVIjp1JcdpENNYqxGA0ZippGoHOxml-lEyCwW2TtCzpLc89doFhs7Gke6j96h1k_qr68tDBKIGTPXWknPkRQ9N3OkEfaPp"/>
+<div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary flex items-center justify-center text-white ring-2 ring-white shadow-sm" title="กำลังใช้งาน">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline text-[18px] font-bold text-on-surface truncate">ด.ช. พชร พงศ์พัฒนา</span>
+</div>
+<span class="font-semibold text-[14px] text-primary truncate">น้องพร้อม</span>
+<div class="inline-flex items-center gap-1 mt-1">
+<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-primary border border-emerald-200/60">อายุ 6 เดือน 12 วัน</span>
+</div>
+</div>
+</div>
+<!-- Quick Biometrics Badge Grid -->
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+<div class="flex items-center gap-space-xs p-2.5 rounded-DEFAULT bg-amber-50/70 border border-amber-100/80">
+<div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">cake</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] font-medium text-amber-800/80">วันเกิด</span>
+<span class="text-[13px] font-semibold text-on-surface truncate">15 พ.ค. 2024</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs p-2.5 rounded-DEFAULT bg-rose-50/70 border border-rose-100/80">
+<div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] font-medium text-rose-800/80">กรุ๊ปเลือด</span>
+<span class="text-[13px] font-semibold text-on-surface">O Rh+ (Positive)</span>
+</div>
+</div>
+</div>
+<!-- Medical Card Summary Note -->
+<div class="rounded-DEFAULT bg-surface-container-low/70 border border-outline-variant/30 p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">clinical_notes</span>
+<span class="text-[12px] font-medium">ข้อมูลการแพทย์ประจำตัว</span>
+</div>
+<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200/70 shadow-xs">แพ้อาหาร: ไม่มี</span>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]">stethoscope</span>
+</div>
+<span class="text-[12px] text-on-surface-variant truncate">
+            กุมารแพทย์: <span class="font-semibold text-on-surface">พญ. วราภรณ์ สุวรรณเวช</span>
+</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-11 rounded-full bg-emerald-50 hover:bg-emerald-100/80 active:scale-[0.99] border border-emerald-200/80 transition-all flex items-center justify-center gap-2 text-primary font-semibold text-[13px]" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>แก้ไขประวัติเวชระเบียนลูกน้อย</span>
+</button>
+</div>
+</section>
+<!-- Child Profile Switcher Section -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">switch_account</span>
+<span class="font-headline text-[16px] font-bold text-on-surface">สลับโปรไฟล์ลูกน้อย</span>
+</div>
+<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/30">2 โปรไฟล์</span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs">
+<!-- Active Child: Nong Prompt -->
+<button class="relative flex flex-col items-center p-3 rounded-xl bg-surface-container-lowest border-2 border-primary shadow-[0px_4px_12px_rgba(0,104,93,0.08)] text-center transition-all group" type="button">
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-soft-mint animate-ping"></div>
+<div class="relative w-12 h-12 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-primary to-soft-mint">
+<img class="w-full h-full object-cover rounded-full" data-alt="Thai baby boy portrait close-up with soft smile, nursery studio lighting, calm natural tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8AhDW_gayN7eZ2mML9odQdC83R-757EAV4ggDvRRWHGdTsRmy1h3KkSmsyq4-ixjBuCqUUJ7KXb8JVh-Ymb4RMCe_5Frf-rRr8WDcu4OM3ZtJiE1gmrTENQ-n6EF49oOSUHOLT1OAlnpiw5ODrZRB8ipXYBTvVDSSiDOD1j671IBAyMDDtYtRBUovzo1TcXkEQl42-HsucfjSNsS_vbN3dscOxCdy8wTWtMHH_5QM"/>
+</div>
+<span class="text-[12px] font-bold text-on-surface mt-1.5 truncate w-full">น้องพร้อม</span>
+<span class="text-[10px] font-semibold text-primary">6 เดือน (ปัจจุบัน)</span>
+</button>
+<!-- Second Child: P'Preem -->
+<button class="flex flex-col items-center p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-peach-200 hover:bg-orange-50/30 text-center transition-all opacity-90 hover:opacity-100 shadow-xs" type="button">
+<div class="w-12 h-12 rounded-full overflow-hidden p-0.5 bg-orange-100">
+<img class="w-full h-full object-cover rounded-full" data-alt="Cute 2-year-old Thai toddler girl with small pigtails laughing gently, pastel soft cotton clothes, warm sunny indoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP5GDbAb3XOEYpu2wARmooHu0mi5pvVPbuoW0EWMH5u5LqQAG7M8gBdJ-xhiCMjeqCAXQ11WBjOJKo6QhbIbMeq69wfFbkDAHlyaMZ2_u2582BUpJwdhVJTz4E-V87zh-J24B7dObBQyzgy9pjWjNZZljDalVaAMD1RaVB9kta5FFjmy3zMLC11lFBLsR06hNT2dgKybqw5OiR9evPSXtS21Xi5jZqgU0k9ddf9uQv"/>
+</div>
+<span class="text-[12px] font-medium text-on-surface mt-1.5 truncate w-full">พี่พรีม</span>
+<span class="text-[10px] font-normal text-on-surface-variant">2 ขวบ 4 เดือน</span>
+</button>
+<!-- Add New Child -->
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container-lowest border border-dashed border-outline-variant/60 hover:border-primary/50 hover:bg-emerald-50/30 transition-all group shadow-xs" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container-low group-hover:bg-emerald-100 flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<span class="text-[12px] font-medium text-on-surface-variant group-hover:text-on-surface mt-1.5 truncate w-full">เพิ่มลูกน้อย</span>
+<span class="text-[10px] font-normal text-on-surface-variant/70">+ โปรไฟล์ใหม่</span>
+</button>
+</div>
+</section>
+<!-- Smart Reminders (การตั้งค่าแจ้งเตือนอัจฉริยะ) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">notifications_active</span>
+<span class="font-headline text-[16px] font-bold text-on-surface">การแจ้งเตือนอัจฉริยะ</span>
+</div>
+<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-primary border border-emerald-200/60">เปิดใช้งาน 5 รายการ</span>
+</div>
+<div class="flex flex-col rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-[0px_4px_16px_-2px_rgba(0,0,0,0.03)] divide-y divide-outline-variant/15 overflow-hidden">
+<!-- Reminder 1: Milk routine (Joyful Coral / Peach Accent) -->
+<div class="flex items-center justify-between p-space-md transition-colors hover:bg-orange-50/20">
+<div class="flex items-center gap-space-sm min-w-0 pr-2">
+<div class="w-10 h-10 rounded-full bg-orange-100 border border-orange-200/70 flex items-center justify-center text-orange-600 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">baby_changing_station</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[14px] font-semibold text-on-surface truncate">รอบนมแม่ &amp; นมขวด</span>
+<span class="text-[12px] text-on-surface-variant">เตือนทุก 3 ชั่วโมง (มื้อถัดไป 14:15 น.)</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full bg-primary p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true'); this.classList.toggle('bg-primary'); this.classList.toggle('bg-surface-variant'); this.querySelector('span').classList.toggle('translate-x-5');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<!-- Reminder 2: Diaper check (Fresh Mint / Teal Accent) -->
+<div class="flex items-center justify-between p-space-md transition-colors hover:bg-emerald-50/20">
+<div class="flex items-center gap-space-sm min-w-0 pr-2">
+<div class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-200/70 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">wash</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[14px] font-semibold text-on-surface truncate">รอบเช็กและเปลี่ยนผ้าอ้อม</span>
+<span class="text-[12px] text-on-surface-variant">เตือนทุก 2.5 ชั่วโมง ป้องกันผื่นผ้าอ้อม</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full bg-primary p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true'); this.classList.toggle('bg-primary'); this.classList.toggle('bg-surface-variant'); this.querySelector('span').classList.toggle('translate-x-5');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<!-- Reminder 3: Bedtime Routine (Gentle Sky Blue / Lavender Accent) -->
+<div class="flex items-center justify-between p-space-md transition-colors hover:bg-indigo-50/20">
+<div class="flex items-center gap-space-sm min-w-0 pr-2">
+<div class="w-10 h-10 rounded-full bg-indigo-100 border border-indigo-200/70 flex items-center justify-center text-indigo-700 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">bedtime</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[14px] font-semibold text-on-surface truncate">เริ่มกิจวัตรก่อนนอน (Bedtime)</span>
+<span class="text-[12px] text-on-surface-variant">เปิดไฟสลัว &amp; เปิดเสียง White noise 19:30 น.</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full bg-primary p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true'); this.classList.toggle('bg-primary'); this.classList.toggle('bg-surface-variant'); this.querySelector('span').classList.toggle('translate-x-5');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<!-- Reminder 4: Solid Food (Soft Sunny Butter Yellow Accent) -->
+<div class="flex items-center justify-between p-space-md transition-colors hover:bg-amber-50/20">
+<div class="flex items-center gap-space-sm min-w-0 pr-2">
+<div class="w-10 h-10 rounded-full bg-amber-100 border border-amber-200/70 flex items-center justify-center text-amber-800 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[14px] font-semibold text-on-surface truncate">มื้ออาหารเสริมวัย 6 เดือน</span>
+<span class="text-[12px] text-on-surface-variant">ข้าวบดผสมฟักทองไข่แดง 11:30 น.</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full bg-primary p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true'); this.classList.toggle('bg-primary'); this.classList.toggle('bg-surface-variant'); this.querySelector('span').classList.toggle('translate-x-5');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<!-- Reminder 5: Night Mode Dimming (Sky Blue Accent) -->
+<div class="flex items-center justify-between p-space-md transition-colors hover:bg-sky-50/20">
+<div class="flex items-center gap-space-sm min-w-0 pr-2">
+<div class="w-10 h-10 rounded-full bg-sky-100 border border-sky-200/70 flex items-center justify-center text-sky-700 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">nightlight_round</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[14px] font-semibold text-on-surface truncate">โหมดห้ามรบกวนกลางดึก</span>
+<span class="text-[12px] text-on-surface-variant">Night Mode ลดแสงหน้าจอ (21:00 - 06:00 น.)</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full bg-primary p-0.5 transition-colors duration-200 ease-in-out focus:outline-none" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true'); this.classList.toggle('bg-primary'); this.classList.toggle('bg-surface-variant'); this.querySelector('span').classList.toggle('translate-x-5');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Family Caregivers (ผู้ร่วมดูแลน้องพร้อม) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">group</span>
+<span class="font-headline text-[16px] font-bold text-on-surface">ผู้ร่วมดูแลน้องพร้อม</span>
+</div>
+<button class="flex items-center gap-1 text-[13px] font-semibold text-primary hover:text-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+<span>เชิญผู้ดูแล</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Member 1: Mom (Owner) -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-orange-200 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Candid warm portrait of a Thai young mother smiling softly wearing natural linen clothing, gentle soft studio light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMlFEHyh-ZG00UlpfFvD3LvAt5ssuKFCie292RedHB8q4v3AhttetnoxQF-YnN5l7GatBwo-fzFfhuTPjPvSIJZfsqBsUD5AHheFbQYGfcxNtP5nB_owPUs6boZZSVV4SkjKyhWS3I9bYvLEuOUii_6bakp9-mNsvCrtg7vW2FLQV9JTHj1aZWPWvnCI1tCM4uexVxVYd7LQndAkG-quwtmzhpkYQySiyGghrGKygU"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[14px] font-semibold text-on-surface truncate">แม่พลอย (คุณแม่)</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">Owner</span>
+</div>
+<span class="text-[12px] text-on-surface-variant truncate">ploy.p@familycloud.io</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/70 text-[20px]">lock_person</span>
+</div>
+<!-- Member 2: Dad (Full Access) -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-full overflow-hidden ring-2 ring-emerald-200 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Tender portrait of young Thai father wearing glasses with a kind smile, warm indoor light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUuz80pf2zIu9ySJ9WM7CZtWhefLUtrnGQ-fTWXGfN57JORGzijAiCzhOzMgkOs5Wr4TQBjkkg75fxfbJm0MoE2ltEbebTChrPzgbq3LJ3RyYR16217kv-VLpS8iZiK1fvn1oJonfkJuA8lL1lIWJE1D2okkjtW_4vPcoRc8K8tcvFT6YmtFzyQNenXwwTeHIgnxR8rAFx-mz773rEU3eXHVrJv6TbbP6or1Ao1iIm"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[14px] font-semibold text-on-surface truncate">พ่อบาส (คุณพ่อ)</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Full Access</span>
+</div>
+<span class="text-[12px] text-on-surface-variant truncate">bas.pong@familycloud.io</span>
+</div>
+</div>
+<button aria-label="Caregiver options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Member 3: Grandmother (Helper) -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-full overflow-hidden bg-sky-100 ring-2 ring-sky-200 flex-shrink-0 flex items-center justify-center text-sky-700">
+<span class="material-symbols-outlined text-[24px]">elderly_woman</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[14px] font-semibold text-on-surface truncate">คุณยายปราณี</span>
+<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/30">ผู้ช่วยบันทึก</span>
+</div>
+<span class="text-[12px] text-on-surface-variant truncate">บันทึกนม &amp; เปลี่ยนผ้าอ้อม</span>
+</div>
+</div>
+<button aria-label="Caregiver options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Export & Health Sync Section -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">sync_saved_locally</span>
+<span class="font-headline text-[16px] font-bold text-on-surface">ส่งออกข้อมูลและเชื่อมต่อสุขภาพ</span>
+</div>
+<div class="grid grid-cols-1 gap-space-xs">
+<!-- PDF Medical Export Card -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-xs flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[14px] font-semibold text-on-surface truncate">รายงานสรุปเพื่อพบแพทย์</span>
+<span class="text-[12px] text-on-surface-variant">รอบกิน นอน กราฟน้ำหนักและส่วนสูง</span>
+</div>
+</div>
+<button class="h-10 px-3.5 rounded-full bg-emerald-50 hover:bg-emerald-100/70 border border-emerald-200/70 text-primary font-semibold text-[13px] flex items-center gap-1 flex-shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>ดาวน์โหลด</span>
+</button>
+</div>
+<!-- Health Sync Status -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-xs flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[14px] font-semibold text-on-surface truncate">Apple Health &amp; Fit</span>
+<span class="w-2 h-2 rounded-full bg-soft-mint"></span>
+</div>
+<span class="text-[12px] text-primary font-medium">ซิงค์อัตโนมัติเรียบร้อย</span>
+</div>
+</div>
+<button class="h-9 px-3.5 rounded-full bg-surface-container-low text-on-surface font-semibold text-[12px] border border-outline-variant/30 hover:bg-surface-container transition-colors" type="button">
+          ตั้งค่า
+        </button>
+</div>
+</div>
+</section>
+<!-- Preferences & Formatting (หน่วยวัดและภาษา) -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="font-headline text-[16px] font-bold text-on-surface">การแสดงผลและหน่วยวัด (Preferences)</span>
+</div>
+<div class="rounded-xl bg-surface-container-lowest border border-outline-variant/25 shadow-xs p-space-md flex flex-col gap-space-md divide-y divide-outline-variant/15">
+<!-- Unit Selection: Liquid ml / oz -->
+<div class="flex items-center justify-between pt-0">
+<div class="flex flex-col">
+<span class="text-[14px] font-semibold text-on-surface">หน่วยปริมาณนมและของเหลว</span>
+<span class="text-[12px] text-on-surface-variant">สำหรับบันทึกนมแม่และนมขวด</span>
+</div>
+<div class="flex rounded-full bg-surface-container-low p-1 border border-outline-variant/25">
+<button class="px-3.5 py-1 rounded-full bg-primary text-white font-semibold text-[12px] transition-all shadow-xs" type="button">
+            ml (มล.)
+          </button>
+<button class="px-3.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-medium text-[12px] transition-all" type="button">
+            oz (ออนซ์)
+          </button>
+</div>
+</div>
+<!-- Unit Selection: Weight kg / lbs -->
+<div class="flex items-center justify-between pt-space-md">
+<div class="flex flex-col">
+<span class="text-[14px] font-semibold text-on-surface">หน่วยน้ำหนักตัวลูกน้อย</span>
+<span class="text-[12px] text-on-surface-variant">สำหรับกราฟการเจริญเติบโต WHO</span>
+</div>
+<div class="flex rounded-full bg-surface-container-low p-1 border border-outline-variant/25">
+<button class="px-3.5 py-1 rounded-full bg-primary text-white font-semibold text-[12px] transition-all shadow-xs" type="button">
+            kg (กก.)
+          </button>
+<button class="px-3.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-medium text-[12px] transition-all" type="button">
+            lbs (ปอนด์)
+          </button>
+</div>
+</div>
+<!-- Language selector -->
+<div class="flex items-center justify-between pt-space-md">
+<div class="flex flex-col">
+<span class="text-[14px] font-semibold text-on-surface">ภาษาของแอปพลิเคชัน</span>
+<span class="text-[12px] text-on-surface-variant">Language Display</span>
+</div>
+<div class="flex rounded-full bg-surface-container-low p-1 border border-outline-variant/25">
+<button class="px-3.5 py-1 rounded-full bg-primary text-white font-semibold text-[12px] transition-all shadow-xs" type="button">
+            ไทย
+          </button>
+<button class="px-3.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-medium text-[12px] transition-all" type="button">
+            English
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Warm Reassuring Footer Quote / Backup Status -->
+<div class="flex items-center justify-center gap-2 py-space-sm text-center">
+<span class="material-symbols-outlined text-[18px] text-primary">cloud_done</span>
+<span class="text-[12px] text-on-surface-variant font-medium">สำรองข้อมูลล่าสุดเมื่อ 10 นาทีที่แล้ว • ปลอดภัยแบบเข้ารหัส 256-bit</span>
+</div>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/20 shadow-lg" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center w-16 h-12 min-h-[44px] min-w-[44px] rounded-xl text-on-surface-variant hover:text-primary transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="text-[11px] font-medium mt-0.5">แดชบอร์ด</span></a><a class="flex flex-col items-center justify-center w-16 h-12 min-h-[44px] min-w-[44px] rounded-xl text-on-surface-variant hover:text-primary transition-colors" data-path="logs" href="#"><span class="material-symbols-outlined text-[24px]">edit_calendar</span><span class="text-[11px] font-medium mt-0.5">บันทึก</span></a><a class="flex flex-col items-center justify-center w-16 h-12 min-h-[44px] min-w-[44px] rounded-xl text-on-surface-variant hover:text-primary transition-colors" data-path="growth" href="#"><span class="material-symbols-outlined text-[24px]">query_stats</span><span class="text-[11px] font-medium mt-0.5">พัฒนาการ</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 min-h-[44px] min-w-[44px] rounded-xl text-primary font-bold transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="text-[11px] font-bold mt-0.5">โปรไฟล์</span></a></div></nav></body></html>

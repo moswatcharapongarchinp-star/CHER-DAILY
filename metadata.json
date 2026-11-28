@@ -1,0 +1,6 @@
+{
+  "name": "LittleSteps",
+  "description": "บันทึกกิจวัตรลูกน้อย ตารางนัดหมายแพทย์ วัคซีน และติดตามพัฒนาการเด็กอย่างครบวงจร",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

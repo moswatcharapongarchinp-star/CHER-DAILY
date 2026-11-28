@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+
+<html lang="th"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary": "#ffffff",
+          "pure-card": "#FFFFFF",
+          "on-tertiary-fixed-variant": "#1f477a",
+          "secondary": "#9f4122",
+          "primary-fixed": "#8cf5e4",
+          "tertiary-fixed-dim": "#a7c8ff",
+          "surface-cream": "#FAFAFA",
+          "cream-canvas": "#FFFDF9",
+          "soft-mint": "#06D6A0",
+          "surface-container-low": "#f0f5f2",
+          "sunny-yellow": "#FFD166",
+          "on-tertiary-fixed": "#001b3b",
+          "tertiary": "#375d91",
+          "surface-container-high": "#e4e9e7",
+          "outline-variant": "#bcc9c6",
+          "on-background": "#171d1b",
+          "surface-container": "#eaefec",
+          "on-primary-fixed": "#00201c",
+          "on-primary-container": "#f4fffb",
+          "inverse-surface": "#2c3130",
+          "tertiary-container": "#5176ac",
+          "on-secondary-container": "#722104",
+          "secondary-fixed": "#ffdbd0",
+          "tertiary-fixed": "#d5e3ff",
+          "surface-container-lowest": "#ffffff",
+          "inverse-primary": "#6fd8c8",
+          "surface-variant": "#dfe4e1",
+          "primary-fixed-dim": "#6fd8c8",
+          "inverse-on-surface": "#edf2ef",
+          "on-tertiary": "#ffffff",
+          "error": "#ba1a1a",
+          "outline": "#6d7a77",
+          "on-error-container": "#93000a",
+          "on-surface-variant": "#3d4947",
+          "secondary-fixed-dim": "#ffb59e",
+          "primary-container": "#008376",
+          "text-primary": "#1E2429",
+          "surface-tint": "#006a60",
+          "on-secondary-fixed": "#3a0b00",
+          "surface": "#f6faf8",
+          "text-muted": "#6C7A82",
+          "on-secondary": "#ffffff",
+          "on-surface": "#171d1b",
+          "secondary-container": "#fd8863",
+          "on-primary-fixed-variant": "#005048",
+          "on-tertiary-container": "#fefcff",
+          "primary": "#00685d",
+          "surface-dim": "#d6dbd9",
+          "background": "#f6faf8",
+          "on-secondary-fixed-variant": "#7f2a0d",
+          "error-container": "#ffdad6",
+          "surface-container-highest": "#dfe4e1",
+          "surface-bright": "#f6faf8",
+          "on-error": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter-lg": "2rem",
+          "margin": "1.25rem",
+          "gutter": "1rem",
+          "space-lg": "1.5rem",
+          "gutter-md": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.25rem",
+          "margin-lg": "3rem",
+          "space-sm": "0.5rem",
+          "margin-md": "2rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "display-lg-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-space-lg px-space-md"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-sm"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06)]"><span class="material-symbols-outlined text-[22px]">child_care</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">LittleSteps</span><span class="font-label-sm text-label-sm text-on-surface-variant">Baby Care &amp; Growth</span></div></div><div class="bg-surface-cream rounded-lg p-space-sm flex items-center justify-between shadow-[0_2px_6px_-1px_rgba(30,36,41,0.03)] cursor-pointer hover:bg-surface-container transition-colors"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center font-headline-sm text-headline-sm text-on-secondary-fixed-variant">น้อง</div><div class="flex flex-col"><span class="font-label-lg text-label-lg text-on-surface">น้องมีนา (Mina)</span><span class="font-label-sm text-label-sm text-on-surface-variant">6 เดือน 12 วัน</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[20px]">unfold_more</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-headline-sm shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06)]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="daily-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>แดชบอร์ดสรุปรายวัน</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="activity-logs" href="#"><span class="material-symbols-outlined text-[20px]">schedule</span><span>ประวัติและการบันทึก</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="insights-growth" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>สถิติและพัฒนาการ</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="monthly-schedule" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>ตารางนัดหมายรายเดือน</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>โปรไฟล์และการตั้งค่า</span></a></nav></div><div class="bg-surface-cream rounded-lg p-space-md flex items-center justify-between shadow-[0_2px_6px_-1px_rgba(30,36,41,0.03)]"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-soft-mint/20 text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">notifications_active</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">เตือนเวลาให้นม</span><span class="font-label-sm text-label-sm text-on-surface-variant">อีก 35 นาที</span></div></div><div class="w-2.5 h-2.5 rounded-full bg-soft-mint animate-pulse"></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-cream-canvas/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-cream rounded-full px-space-md py-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">search</span><input class="bg-transparent border-0 outline-none font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant w-64" placeholder="ค้นหากิจกรรม, บันทึก หรืออาการ..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="h-9 px-space-md rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-space-xs shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06)] hover:bg-primary transition-colors hover:text-on-primary"><span class="material-symbols-outlined text-[18px]">add</span><span>บันทึกด่วน</span></button><button class="w-9 h-9 rounded-full bg-surface-cream flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_6px_-1px_rgba(30,36,41,0.03)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 min-h-screen bg-cream-canvas"><div class="flex flex-col w-full">
+<!-- Top Navigation & Action Banner -->
+<div class="px-gutter-lg pt-space-lg pb-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<a class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-pure-card text-on-surface shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] text-text-primary group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+</a>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-soft-mint mr-1.5 animate-pulse"></span>
+              ยืนยันนัดหมายแล้ว
+            </span>
+<span class="font-label-sm text-label-sm text-text-muted">รหัสใบนัด #APT-671125</span>
+</div>
+<span class="font-label-lg text-label-lg text-text-muted mt-0.5">ตารางนัดหมาย &gt; บันทึกผลพบแพทย์</span>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex items-center flex-wrap gap-space-xs">
+<button class="h-10 px-space-md rounded-full bg-pure-card text-text-primary font-label-md text-label-md flex items-center gap-space-xs shadow-[0_2px_6px_-1px_rgba(30,36,41,0.04)] hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">print</span>
+<span>พิมพ์ใบนัด</span>
+</button>
+<button class="h-10 px-space-md rounded-full bg-pure-card text-text-primary font-label-md text-label-md flex items-center gap-space-xs shadow-[0_2px_6px_-1px_rgba(30,36,41,0.04)] hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">ios_share</span>
+<span>ส่งออก PDF</span>
+</button>
+<button class="h-10 px-space-md rounded-full bg-surface-cream text-secondary font-label-md text-label-md flex items-center gap-space-xs hover:bg-secondary-fixed/50 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_clock</span>
+<span>เลื่อนนัด</span>
+</button>
+<button class="h-10 px-space-md rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-space-xs shadow-[0_4px_20px_-2px_rgba(0,104,93,0.2)] hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span>แก้ไขข้อมูล</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Header Highlight Banner -->
+<div class="px-gutter-lg pb-space-lg">
+<div class="bg-gradient-to-r from-pure-card via-surface-cream to-surface-container-low rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-sunny-yellow/15 blur-2xl pointer-events-none"></div>
+<div class="absolute right-32 -bottom-10 w-44 h-44 rounded-full bg-primary-fixed/20 blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-md py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] align-middle mr-1">event</span>
+              จันทร์ที่ 25 พฤศจิกายน 2567
+            </span>
+<span class="px-space-md py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px] align-middle mr-1">child_friendly</span>
+              วัย 6 เดือน (Month 6 Checkup)
+            </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-text-primary tracking-tight mt-1">
+            ฉีดวัคซีน 6 เดือน &amp; ประเมินการเจริญเติบโต
+          </h1>
+<p class="font-body-md text-body-md text-text-muted">
+            การตรวจสุขภาพเด็กดีประจำรอบ 6 เดือน รับวัคซีนเข็มหลัก ตรวจคัดกรองสายตา-การได้ยิน พร้อมขอคำแนะนำเริ่มอาหารเสริมตามวัย (Solid Food Intro)
+          </p>
+</div>
+<!-- Baby Quick Badge -->
+<div class="bg-pure-card rounded-lg p-space-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex items-center gap-space-md min-w-[280px]">
+<div class="relative">
+<img class="w-14 h-14 rounded-full object-cover shadow-[0_2px_8px_rgba(0,0,0,0.08)]" data-alt="Close up tender portrait of a happy 6 month old Asian baby girl wearing soft pastel yellow romper, smiling with curious bright eyes, soft studio morning lighting, gentle warmth and joy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAalGg8jPGMhaVTkhLnJfuUNmTY8xPf04nfOPFOrfV1xvnnPe8q1B8m906QyR51tyiqqVDzP4aMoZZeFLBR29LVAkj4Dn6jhATiVBGqqFclmHY7moBuc6qluIA-D1AnBq3SjQthLzy_S_8ZmAEHasa7U78jUxcfOkMMw52Q3qXyxKJ-7RGK_-JOzkjD0BiRVbo9PEgcskPH3FSoSpQQNr1mS8WgRXbSJ95i7c3XLa0X"/>
+<span class="absolute bottom-0 right-0 w-4 h-4 bg-soft-mint rounded-full border-2 border-pure-card"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-text-primary truncate">น้องมีนา (Mina)</span>
+<span class="font-label-sm text-label-sm text-text-muted">HN: 67-084920</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">6 เดือน 12 วัน</span>
+<span class="px-2 py-0.5 rounded-full bg-soft-mint/20 font-label-sm text-label-sm text-primary font-semibold">น้ำหนักเกณฑ์ดี</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="px-gutter-lg pb-margin-lg">
+<div class="grid grid-cols-12 gap-gutter-md">
+<!-- Left Column (8 cols): Primary Clinical & Task Flow -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-space-lg">
+<!-- 1. Clinical Info Card (Time, Doctor, Location) -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">medical_services</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-text-primary">สรุปข้อมูลการนัดและสถานที่</h2>
+<span class="font-label-sm text-label-sm text-text-muted">กรุณาเดินทางถึงก่อนเวลานัด 15 นาที เพื่อชั่งน้ำหนักและวัดส่วนสูง</span>
+</div>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-sunny-yellow/30 text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary mr-1">notifications_active</span>
+              เริ่มในอีก 2 วัน
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
+<!-- Time Box -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center gap-space-xs text-text-muted">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+<span class="font-label-md text-label-md">เวลานัดหมาย</span>
+</div>
+<div class="my-space-xs">
+<p class="font-headline-lg text-headline-lg text-text-primary">09:30 - 10:30 น.</p>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">ช่วงเวลา 60 นาที (ตรวจละเอียด)</p>
+</div>
+<div class="flex items-center gap-1 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+<span>ซิงค์ลง Google Calendar แล้ว</span>
+</div>
+</div>
+<!-- Doctor Box -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center gap-space-xs text-text-muted">
+<span class="material-symbols-outlined text-[18px] text-tertiary">stethoscope</span>
+<span class="font-label-md text-label-md">แพทย์ผู้ตรวจ</span>
+</div>
+<div class="my-space-xs flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-headline-sm text-headline-sm flex-shrink-0">
+                  พญ
+                </div>
+<div class="flex flex-col min-w-0">
+<p class="font-headline-sm text-headline-sm text-text-primary truncate">พญ. วราภรณ์ สุวรรณเวช</p>
+<p class="font-body-sm text-body-sm text-text-muted truncate">กุมารแพทย์ผู้เชี่ยวชาญพัฒนาการเด็ก</p>
+</div>
+</div>
+<a class="inline-flex items-center gap-1 text-tertiary hover:underline font-label-sm text-label-sm" href="tel:021234567">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span>02-123-4567 ต่อ 3401</span>
+</a>
+</div>
+<!-- Location Box -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center gap-space-xs text-text-muted">
+<span class="material-symbols-outlined text-[18px] text-secondary">location_on</span>
+<span class="font-label-md text-label-md">สถานที่นัด</span>
+</div>
+<div class="my-space-xs">
+<p class="font-headline-sm text-headline-sm text-text-primary leading-snug">คลินิกสุขภาพเด็กดี (Well-Baby Clinic)</p>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">โรงพยาบาลกรุงเทพ อาคาร A ชั้น 3</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm hover:underline" onclick="document.getElementById('map-modal').classList.toggle('hidden')" type="button">
+<span class="material-symbols-outlined text-[14px]">map</span>
+<span>ดูแผนผังอาคาร/นำทาง</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mini Interactive Hospital Map / Navigation preview -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container h-44 shadow-inner" id="map-modal">
+<div class="w-full h-full bg-cover bg-center" data-location="Bangkok Hospital Phetchaburi Road, Bangkok" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDE9vqLRDjEdNmL6ObMr-GXXR0VDO1aUqk3xGpIzOfTZsq6L1-B9n3Nh_lQ5tlR5xfF3-Kie59stGmrl57Yze9PZ1CtIN7slaDnOdA1nNvpudspPPNG3Z-YpI6vsfMMEXiMbTZQ4wbgjsFcd6lguAX2Dscohvt5K5983UQH4adAkRBjrnxSPaHUEMG6E2YjKcL3er5iBdxeba9gQidDT0EInGhW3L6aD2YXIfkHvnqf')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent flex items-end p-space-md">
+<div class="flex items-center justify-between w-full text-on-primary">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-sunny-yellow text-[22px]">directions_car</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">จอดรถ: อาคารจอด A ชั้น 2-4 (มีทางเชื่อมตรงเข้าสู่คลินิกเด็ก)</span>
+<span class="font-body-sm text-body-sm text-inverse-on-surface">แนะนำเข้าทางถนนเพชรบุรีตัดใหม่ ประตู 1</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-pure-card/20 backdrop-blur-md text-on-primary font-label-sm text-label-sm font-medium">เดินทาง ~25 นาที</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Vaccines & Medical Procedures Checklist -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-soft-mint/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">vaccines</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-text-primary">รายการวัคซีนและหัตถการที่ต้องรับวันนี้</h2>
+<span class="font-label-sm text-label-sm text-text-muted">ตามแผนสร้างเสริมภูมิคุ้มกันโรคกระทรวงสาธารณสุข และสมาคมกุมารแพทย์ฯ</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary/10 text-primary font-label-md text-label-md font-semibold">
+              3 รายการสำคัญ
+            </span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Vaccine Item 1 -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm hover:bg-surface-container-low transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed mt-0.5">
+<span class="material-symbols-outlined text-[20px]">syringe</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-text-primary">วัคซีนรวม คอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ (DTP-HB-Hib)</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">เข็มที่ 3 (Final Primary)</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted mt-0.5">ฉีดเข้ากล้ามเนื้อบริเวณหน้าขาด้านหน้าซ้าย ช่วยเสริมภูมิคุ้มกันระยะยาว</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center">
+<span class="px-space-sm py-1 rounded-full bg-soft-mint/15 text-primary font-label-sm text-label-sm">ฉีดเข้ากล้ามเนื้อ</span>
+<span class="w-8 h-8 rounded-full bg-pure-card flex items-center justify-center text-primary shadow-[0_2px_4px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+</div>
+<!-- Vaccine Item 2 -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm hover:bg-surface-container-low transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-sunny-yellow/40 flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-text-primary">วัคซีนป้องกันไวรัสโรต้า (Rotavirus Oral Vaccine)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">ชนิดหยอด ครั้งที่ 3</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted mt-0.5">ยาหยอดทางปากป้องกันโรคอุจจาระร่วงรุนแรง (งดให้นมก่อนหยอด 30 นาที เพื่อป้องกันการแหวะนม)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center">
+<span class="px-space-sm py-1 rounded-full bg-sunny-yellow/20 text-on-surface font-label-sm text-label-sm">ชนิดรับประทาน</span>
+<span class="w-8 h-8 rounded-full bg-pure-card flex items-center justify-center text-secondary shadow-[0_2px_4px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+</div>
+<!-- Medical Procedure Item 3 -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm hover:bg-surface-container-low transition-colors">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mt-0.5">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-text-primary">ตรวจคัดกรองการมองเห็น สุขภาพตา และการได้ยินรอบ 6 เดือน</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm">ประเมินพัฒนาการ</span>
+</div>
+<span class="font-body-sm text-body-sm text-text-muted mt-0.5">ทดสอบ Red Reflex, การมองตามวัตถุ 180 องศา, การหันหาเสียงกระดิ่ง และตรวจฟันซี่แรก</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center">
+<span class="px-space-sm py-1 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm">ตรวจทางกายภาพ</span>
+<span class="w-8 h-8 rounded-full bg-pure-card flex items-center justify-center text-tertiary shadow-[0_2px_4px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Pre-Visit Checklist & Questions for Pediatrician -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Pre-Visit Preparation Checklist -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">backpack</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">เช็กลิสต์เตรียมตัวก่อนเดินทาง</h3>
+<span class="font-label-sm text-label-sm text-text-muted">เตรียมความพร้อมเพื่อให้การตรวจราบรื่น</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold" id="checklist-counter">4/5 เสร็จแล้ว</span>
+</div>
+<!-- Interactive Checklist Items -->
+<div class="flex flex-col gap-space-xs" id="previsit-items">
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-cream hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary accent-primary" onchange="updateChecklist(this)" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary">สมุดบันทึกสุขภาพแม่และเด็ก (เล่มสีชมพู)</span>
+<span class="font-label-sm text-label-sm text-text-muted">นำติดตัวเพื่อบันทึกประวัติวัคซีน</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-cream hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary accent-primary" onchange="updateChecklist(this)" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary">บัตรประชาชนคุณแม่ &amp; สูติบัตรของน้อง</span>
+<span class="font-label-sm text-label-sm text-text-muted">สำหรับยืนยันสิทธิการรักษาที่เคาน์เตอร์</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-cream hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary accent-primary" onchange="updateChecklist(this)" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary">ชุดเปลี่ยนสำรอง 2 ชุด + แพมเพิส 4 ชิ้น</span>
+<span class="font-label-sm text-label-sm text-text-muted">ชุดแบบผ่าหน้าเปิดขาได้ง่ายเวลาฉีดยา</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-cream hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary accent-primary" onchange="updateChecklist(this)" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary">ผ้าอ้อมคลุมให้นม / นมผงและขวดพร้อมน้ำอุ่น</span>
+<span class="font-label-sm text-label-sm text-text-muted">ให้นมน้องหลังฉีดยาเสร็จเพื่อปลอบประโลม</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-cream hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary accent-primary" onchange="updateChecklist(this)" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary">ของเล่นชิ้นโปรด / จุกหลอก สำหรับเบี่ยงเบนความสนใจ</span>
+<span class="font-label-sm text-label-sm text-text-muted">ยังไม่ได้หยิบใส่กระเป๋าแม่ลูก</span>
+</div>
+</label>
+</div>
+<div class="flex justify-end pt-space-xs">
+<button class="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>เพิ่มรายการของจำเป็น</span>
+</button>
+</div>
+</div>
+<!-- Questions to ask Doctor -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-sunny-yellow/30 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">help_center</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">คำถามที่เตรียมปรึกษาคุณหมอ</h3>
+<span class="font-label-sm text-label-sm text-text-muted">รวบรวมข้อสงสัยของคุณแม่ตลอดสัปดาห์</span>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-medium">3 ข้อ</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="doctor-questions-container">
+<!-- Answered question -->
+<div class="p-space-sm rounded-lg bg-surface-cream flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-soft-mint"></span>
+<span class="font-body-md text-body-md text-text-primary font-semibold">1. เริ่มกล้วยน้ำว้าหรือข้าวบดไข่แดงก่อนดี?</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-soft-mint/20 text-primary font-label-sm text-label-sm">ตอบแล้ว</span>
+</div>
+<div class="p-space-sm rounded bg-pure-card text-text-muted font-body-sm text-body-sm">
+<span class="text-primary font-semibold">คุณหมอตอบ:</span> แนะนำเริ่มข้าวกล้องบดผสมน้ำนมแม่ 1 มื้อตอนเช้าก่อน แล้วค่อยเสริมไข่แดงสุกครึ่งฟอง สังเกตอาการแพ้ 3-5 วัน
+                </div>
+</div>
+<!-- Pending question 1 -->
+<div class="p-space-sm rounded-lg bg-surface-cream flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-sunny-yellow"></span>
+<span class="font-body-md text-body-md text-text-primary font-semibold">2. น้องตื่นมาร้องกลางดึกบ่อยขึ้น เป็นเพราะฟันกำลังขึ้นหรือไม่?</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-sunny-yellow/30 text-on-surface font-label-sm text-label-sm">รอถามแพทย์</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted pl-3">พบอาการน้ำลายไหลเยอะ ชอบเอามือเข้าปาก และเหงือกล่างเริ่มบวมแดงเล็กน้อย</span>
+</div>
+<!-- Pending question 2 -->
+<div class="p-space-sm rounded-lg bg-surface-cream flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-sunny-yellow"></span>
+<span class="font-body-md text-body-md text-text-primary font-semibold">3. ควรเริ่มฝึกนั่งเก้าอี้ทานข้าว (High Chair) ได้ทันทีเลยไหม?</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-sunny-yellow/30 text-on-surface font-label-sm text-label-sm">รอถามแพทย์</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted pl-3">คอน้องเริ่มแข็งชันได้มั่นคงแล้ว แต่นั่งคนเดียวยังมีเอนเล็กน้อย</span>
+</div>
+</div>
+<!-- Add question input inline -->
+<div class="pt-space-xs">
+<div class="flex items-center gap-space-xs bg-surface-cream rounded-full px-space-md py-1.5 focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-[18px] text-text-muted">edit_note</span>
+<input class="bg-transparent border-0 outline-none w-full font-body-sm text-body-sm text-text-primary placeholder:text-text-muted" id="new-question-input" placeholder="พิมพ์คำถามใหม่ที่ต้องการถามหมอ..." type="text"/>
+<button class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors" onclick="addNewQuestion()" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Clinical Visit Record & Doctor's Assessment -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">assignment</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-text-primary">บันทึกผลการตรวจและคำแนะนำหลังพบแพทย์ (Doctor's Assessment)</h2>
+<span class="font-label-sm text-label-sm text-text-muted">บันทึกผลตรวจทางกายภาพและคำแนะนำส่วนบุคคลจากกุมารแพทย์</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>บันทึกแพทย์สมบูรณ์</span>
+</span>
+</div>
+<!-- Growth Metrics Measurement Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<!-- Weight Card -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-md text-label-md">น้ำหนักตัว (Weight)</span>
+<span class="material-symbols-outlined text-[18px] text-primary">scale</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg text-text-primary font-bold">7.42</span>
+<span class="font-label-lg text-label-lg text-text-muted">กก. (kg)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-soft-mint font-semibold">+0.65 กก. จากเดือนก่อน</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">เปอร์เซ็นไทล์ 50th</span>
+</div>
+</div>
+<!-- Height Card -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-md text-label-md">ความยาว/ส่วนสูง (Height)</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">straighten</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg text-text-primary font-bold">66.5</span>
+<span class="font-label-lg text-label-lg text-text-muted">ซม. (cm)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-soft-mint font-semibold">+2.1 ซม. จากเดือนก่อน</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm">เปอร์เซ็นไทล์ 55th</span>
+</div>
+</div>
+<!-- Head Circumference Card -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between text-text-muted">
+<span class="font-label-md text-label-md">รอบศีรษะ (Head Circ.)</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">radio_button_checked</span>
+</div>
+<div class="my-space-sm flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg text-text-primary font-bold">42.8</span>
+<span class="font-label-lg text-label-lg text-text-muted">ซม. (cm)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-soft-mint font-semibold">+0.8 ซม. สมส่วนดี</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">เปอร์เซ็นไทล์ 50th</span>
+</div>
+</div>
+</div>
+<!-- Developmental Milestones Summary -->
+<div class="p-space-md rounded-lg bg-surface-cream flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary">psychology</span>
+              สรุปพัฒนาการตามวัย 6 เดือน (Denver II Assessment)
+            </span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm pt-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-soft-mint text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">กล้ามเนื้อมัดใหญ่: พลิกคว่ำ-หงายคล่อง ชันคอ 90° นั่งพิงได้</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-soft-mint text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">กล้ามเนื้อมัดเล็ก: คว้าของเล่นย้ายมือซ้ายขวาได้ หยิบของเข้าปาก</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-soft-mint text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">ภาษาและการสื่อสาร: ส่งเสียงอ้อแอ้เลียนเสียงสระ หันหาเสียงเรียกชื่อ</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-soft-mint text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-text-primary">สังคมและการช่วยเหลือตนเอง: ยิ้มทักทายคนคุ้นเคย เริ่มจำหน้าแปลกได้</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (4 cols): Post-Care Guide, Emergency & Next Appointment -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-space-lg">
+<!-- 1. Post-Vaccine Care Guide (Side Effects Management) -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">healing</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">คำแนะนำดูแลอาการข้างเคียง</h3>
+<span class="font-label-sm text-label-sm text-text-muted">การดูแลหลังฉีดวัคซีน 24-48 ชั่วโมง</span>
+</div>
+</div>
+<!-- Dosage Calculator Pill -->
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-primary font-semibold">ขนาดยาลดไข้ พาราเซตามอล</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">ตามน้ำหนัก 7.4 กก.</span>
+</div>
+<div class="flex items-baseline gap-space-xs my-1">
+<span class="font-headline-lg text-headline-lg text-secondary font-bold">3.7 มล. (ml)</span>
+<span class="font-label-md text-label-md text-text-muted">หรือ 1/2 ช้อนชา</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">
+              ยาน้ำเชื่อมสำหรับเด็ก (120 มก./5 มล.) รับประทานเฉพาะเมื่อมีไข้ &gt; 38.0°C ทุก 4-6 ชั่วโมง (ห้ามให้เกิน 5 ครั้งต่อวัน)
+            </p>
+</div>
+<!-- Actionable Tips -->
+<div class="flex flex-col gap-space-sm">
+<!-- Tip 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">ac_unit</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary font-semibold">การประคบเย็นบริเวณรอยฉีด</span>
+<span class="font-body-sm text-body-sm text-text-muted">หากพบรอยบวมแดงบริเวณต้นขา ใช้ผ้าชุบน้ำเย็นหรือเจลเย็นห่อผ้าประคบ 10-15 นาที ใน 24 ชม. แรก ห้ามคลึงหรือนวดรอยฉีด</span>
+</div>
+</div>
+<!-- Tip 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-sunny-yellow/30 text-secondary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">water</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-text-primary font-semibold">เช็ดตัวลดไข้</span>
+<span class="font-body-sm text-body-sm text-text-muted">ใช้น้ำอุ่นหรือน้ำอุณหภูมิห้องเช็ดตามซอกคอ ข้อพับ และลำตัว รูดเข้าหาหัวใจ สวมเสื้อผ้าโปร่งสบาย</span>
+</div>
+</div>
+<!-- Tip 3: Red Flags -->
+<div class="p-space-sm rounded-lg bg-error-container/40 text-on-surface flex items-start gap-space-xs mt-1">
+<span class="material-symbols-outlined text-error text-[18px] mt-0.5 flex-shrink-0">warning</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-error">อาการที่ต้องรีบพามาพบแพทย์ทันที:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ไข้สูงเกิน 39°C, ร้องกวนไม่หยุดเกิน 3 ชม., ซึมลง ไม่ยอมดูดนม หรือมีผื่นลมพิษขึ้นเฉียบพลัน</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Next Appointment Preview Card -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">event_upcoming</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">ใบนัดครั้งถัดไป</h3>
+<span class="font-label-sm text-label-sm text-text-muted">กำหนดตรวจรอบ 7-8 เดือน</span>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-soft-mint/20 text-primary font-label-sm text-label-sm font-semibold">จองล่วงหน้า</span>
+</div>
+<div class="bg-surface-cream rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>จันทร์ที่ 23 ธันวาคม 2567</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-text-primary mt-1">ติดตามพัฒนาการและวัคซีนไข้หวัดใหญ่ (Flu Shot เข็ม 1)</p>
+<p class="font-body-sm text-body-sm text-text-muted">เวลา 10:00 - 11:00 น. | พญ. วราภรณ์ สุวรรณเวช</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-full py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-text-primary font-label-md text-label-md flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">notifications</span>
+<span>ตั้งเตือนล่วงหน้า 3 วัน</span>
+</button>
+<button class="p-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-text-primary transition-colors" title="แชร์ใบนัดหมาย" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+</div>
+<!-- 3. Family Care Team & Direct Notes -->
+<div class="bg-pure-card rounded-lg p-space-lg shadow-[0_4px_20px_-2px_rgba(255,138,101,0.06),0_2px_6px_-1px_rgba(30,36,41,0.03)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-text-primary">ผู้ร่วมดูแลน้องมีนา</span>
+<button class="text-primary hover:text-primary-container font-label-sm text-label-sm flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[14px]">person_add</span>
+<span>เชิญคนในบ้าน</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant font-label-md text-label-md font-bold">
+                  แม่
+                </div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-semibold">กานดา (คุณแม่)</span>
+<span class="font-label-sm text-label-sm text-text-muted">ผู้ดูแลหลัก • ร่วมรับฟังตรวจ</span>
+</div>
+</div>
+<span class="w-2 h-2 rounded-full bg-soft-mint"></span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-label-md text-label-md font-bold">
+                  พ่อ
+                </div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-semibold">พงษ์ศักดิ์ (คุณพ่อ)</span>
+<span class="font-label-sm text-label-sm text-text-muted">คนขับรถ &amp; ช่วยอุ้ม</span>
+</div>
+</div>
+<span class="w-2 h-2 rounded-full bg-soft-mint"></span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-sunny-yellow/40 flex items-center justify-center text-secondary font-label-md text-label-md font-bold">
+                  ยาย
+                </div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-text-primary font-semibold">คุณยายพร</span>
+<span class="font-label-sm text-label-sm text-text-muted">รอรับข้อมูลการให้นมที่บ้าน</span>
+</div>
+</div>
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive script for checklist and dynamic questions -->
+<script>
+    function updateChecklist() {
+      const checkboxes = document.querySelectorAll('#previsit-items input[type="checkbox"]');
+      const total = checkboxes.length;
+      let checked = 0;
+      checkboxes.forEach(cb => {
+        if (cb.checked) checked++;
+      });
+      const counterEl = document.getElementById('checklist-counter');
+      if (counterEl) {
+        counterEl.innerText = `${checked}/${total} เสร็จแล้ว`;
+        if (checked === total) {
+          counterEl.classList.remove('text-primary');
+          counterEl.classList.add('text-soft-mint');
+        } else {
+          counterEl.classList.add('text-primary');
+          counterEl.classList.remove('text-soft-mint');
+        }
+      }
+    }
+
+    function addNewQuestion() {
+      const input = document.getElementById('new-question-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const container = document.getElementById('doctor-questions-container');
+      const currentCount = container.children.length + 1;
+
+      const newCard = document.createElement('div');
+      newCard.className = 'p-space-sm rounded-lg bg-surface-cream flex flex-col gap-space-xs';
+      newCard.innerHTML = `
+        <div class="flex items-start justify-between gap-space-xs">
+          <div class="flex items-center gap-space-xs">
+            <span class="w-2 h-2 rounded-full bg-sunny-yellow"></span>
+            <span class="font-body-md text-body-md text-text-primary font-semibold">${currentCount}. ${text}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-sunny-yellow/30 text-on-surface font-label-sm text-label-sm">รอถามแพทย์</span>
+        </div>
+        <span class="font-label-sm text-label-sm text-text-muted pl-3">บันทึกเพิ่มเติมจากคุณแม่</span>
+      `;
+      container.appendChild(newCard);
+      input.value = '';
+    }
+
+    document.getElementById('new-question-input')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        addNewQuestion();
+      }
+    });
+  </script>
+</div></main></div></body></html>
